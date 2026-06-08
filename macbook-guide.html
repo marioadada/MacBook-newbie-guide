@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacBook 深度上手指南</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FAFAF8;--card:#FFF;--text:#1d1d1f;--sub:#6e6e73;
+  --accent:#0071e3;--accent-light:#e8f2ff;--trackpad:#e8e6e1;
+  --border:rgba(0,0,0,.08);--border-hover:rgba(0,0,0,.15);
+  --radius:16px;--radius-sm:10px;--radius-xs:6px;
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-lg:0 8px 30px rgba(0,0,0,.1);
+  --success:#30d158;--warning:#ff9f0a;--purple:#bf5af2;
+  --red:#ff453a;--cat-tag-bg:#f0f0f5;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+
+/* Header */
+.hero{text-align:center;padding:40px 24px 28px;max-width:800px;margin:0 auto}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.hero p{font-size:14px;color:var(--sub);max-width:480px;margin:0 auto}
+.progress-bar{display:flex;justify-content:center;gap:5px;margin-top:16px;flex-wrap:wrap}
+.progress-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:.3s;cursor:pointer}
+.progress-bar .dot.active{background:var(--accent)}
+
+/* Nav */
+.nav{display:flex;justify-content:center;gap:3px;padding:0 20px;flex-wrap:wrap;margin-bottom:22px}
+.nav button{padding:7px 14px;border:none;background:none;font-size:12.5px;font-weight:500;color:var(--sub);cursor:pointer;border-radius:18px;transition:.2s;border:1px solid transparent}
+.nav button:hover{color:var(--text);background:rgba(0,0,0,.04)}
+.nav button.active{background:var(--accent);color:#fff}
+
+/* Section */
+.section{max-width:960px;margin:0 auto 32px;padding:0 20px;display:none}
+.section.active{display:block}
+.section-title{font-size:19px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-subtitle{font-size:13px;color:var(--sub);margin-bottom:16px}
+
+/* Category label */
+.cat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin:20px 0 10px;padding-left:2px}
+.cat-label:first-child{margin-top:4px}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid-2col{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+
+/* Gesture card */
+.gesture-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:.25s}
+.gesture-card:hover{border-color:var(--border-hover);transform:translateY(-2px);box-shadow:var(--shadow)}
+.gesture-card.expanded{grid-column:1/-1}
+.gesture-preview{padding:18px;display:flex;align-items:center;justify-content:center;min-height:120px;background:linear-gradient(135deg,#f5f3f0,#fff)}
+.gesture-info{padding:12px 14px 14px;border-top:1px solid var(--border)}
+.gesture-name{font-size:14px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.gesture-badge{font-size:9.5px;font-weight:600;background:var(--cat-tag-bg);color:var(--sub);padding:2px 7px;border-radius:8px;text-transform:uppercase;letter-spacing:.3px}
+
+/* Category tags — clean, monochrome, Apple-like */
+.cat-tag{font-size:11.5px;font-weight:500;color:var(--sub);background:#f0f0f2;padding:4px 12px;border-radius:20px;letter-spacing:.3px;transition:.15s}
+.cat-tag:hover{background:#e8e8ea;color:var(--text)}
+.gesture-desc{font-size:12px;color:var(--sub);line-height:1.5}
+.gesture-tags{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.gesture-tags span{font-size:10.5px;background:#f5f5f7;padding:2px 7px;border-radius:8px;color:#555}
+.gesture-detail{padding:0 14px 14px;display:none;font-size:13px;color:var(--sub);line-height:1.75}
+.gesture-card.expanded .gesture-detail{display:block}
+.gesture-usecase{background:#fafafa;border-radius:var(--radius-xs);padding:10px 12px;margin-top:8px;border-left:3px solid var(--accent)}
+.gesture-usecase strong{color:var(--text);font-size:12px}
+
+/* Trackpad area */
+.trackpad-area{width:200px;height:130px;background:var(--trackpad);border-radius:var(--radius-sm);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* Key card */
+.key-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:14px;transition:.2s}
+.key-card:hover{border-color:var(--border-hover);box-shadow:var(--shadow)}
+.keys-row{display:flex;gap:5px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.key-cap{min-width:34px;height:34px;background:linear-gradient(180deg,#f8f8f8,#efefef);border:1px solid #d5d5d5;border-bottom:3px solid #c5c5c5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.key-caption{text-align:center;font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.key-desc{text-align:center;font-size:11.5px;color:var(--sub);line-height:1.4}
+.key-extra{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:11px;color:var(--sub);line-height:1.6}
+
+/* Concept card */
+.concept-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:20px;transition:.2s;cursor:pointer}
+.concept-card:hover{border-color:var(--border-hover);transform:translateY(-2px);box-shadow:var(--shadow)}
+.concept-icon{width:52px;height:52px;margin:0 auto 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.concept-title{font-size:14.5px;font-weight:600;margin-bottom:5px;text-align:center}
+.concept-brief{font-size:12px;color:var(--sub);line-height:1.5;text-align:center}
+.concept-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);text-align:left;font-size:12.5px;color:var(--sub);line-height:1.75;word-break:break-word;overflow-wrap:break-word}
+.concept-card.open .concept-detail{display:block}
+.concept-detail code{background:#f0f0f5;padding:2px 6px;border-radius:4px;font-size:11.5px;color:var(--accent);word-break:break-all;display:inline;vertical-align:middle;cursor:pointer;position:relative;border:1px solid #e0e0e4;transition:.15s}
+.concept-detail code:hover{background:#e8ecff;border-color:#c0d0ff}
+
+/* Tip box */
+.tip-box{background:var(--accent-light);border-radius:var(--radius-sm);padding:12px 16px;margin:16px 0;font-size:12.5px;color:var(--accent);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.tip-box svg{flex-shrink:0;margin-top:1px}
+.tip-warn{background:#fff8e8;color:#b57200;border-color:#ffe082}
+.tip-success{background:#e8fce8;color:#1a7a1a}
+
+/* Workflow card */
+.workflow-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:18px;transition:.2s}
+.workflow-card:hover{border-color:var(--border-hover);box-shadow:var(--shadow)}
+.wf-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.wf-step:last-child{margin-bottom:0}
+.wf-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wf-content h4{font-size:13px;font-weight:600;margin-bottom:2px}
+.wf-content p{font-size:11.5px;color:var(--sub);line-height:1.5}
+.wf-keys{margin-top:4px}
+.wf-keys kbd{display:inline-block;background:linear-gradient(180deg,#f8f8f8,#efefef);border:1px solid #d5d5d5;border-bottom:2px solid #c5c5c5;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:600;color:#444;margin:1px}
+
+/* Comparison table */
+.compare-table{width:100%;border-collapse:collapse;font-size:12px}
+.compare-table th{background:#f5f5f7;text-align:left;padding:8px 12px;font-weight:600;color:var(--text);border-bottom:2px solid var(--border)}
+.compare-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--sub);vertical-align:top}
+.compare-table tr:hover td{background:#fafafa}
+.compare-table .win-col{color:var(--warning)}
+.compare-table .mac-col{color:var(--accent)}
+
+/* Terminal block */
+.term-block{background:#1e1e2e;border-radius:var(--radius-sm);padding:14px 16px;font-family:'SF Mono',Monaco,'Courier New',monospace;font-size:12px;color:#cdd6f4;line-height:1.8;overflow-x:auto}
+.term-block .term-line{display:block;min-height:1.5em;position:relative}
+.term-block .prompt{color:#89b4fa;font-weight:600}
+.term-block .cmd{color:#a6e3a1;cursor:pointer;padding:0 3px;border-radius:3px;transition:background .15s}
+.term-block .cmd:hover{background:rgba(166,227,161,.15)}
+.term-block .comment{color:#6c7086}
+.term-block .output{color:#bac2de}
+
+/* Copy button for code blocks */
+.code-copy{display:inline-flex;align-items:center;gap:4px;background:var(--accent);color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:600;cursor:pointer;margin-left:6px;vertical-align:middle;transition:.2s;flex-shrink:0}
+.code-copy:hover{background:#0055b3}
+.code-copy.copied{background:var(--success)}
+
+/* Animations */
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fingerTap{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(.85) translateY(4px)}}
+@keyframes fingerPinch{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes fingerPinch2{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes swipeRight{0%{left:30%}100%{left:80%}}
+@keyframes swipeLeft{0%{left:70%}100%{left:20%}}
+@keyframes swipeUp{0%{top:65%}100%{top:25%}}
+@keyframes threeFingerUp{0%{top:60%}100%{top:10%}}
+@keyframes pressDown{0%,100%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(.92) translateY(5px)}60%{transform:translate(-50%,-50%) scale(.92) translateY(5px)}100%{transform:translate(-50%,-50%) scale(1)}}
+.card-animate{animation:slideUp .4s ease-out both}
+
+/* Footer */
+.footer{text-align:center;padding:24px 20px 40px;color:var(--sub);font-size:12px}
+.footer .cmd-badge{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;margin-top:6px;font-family:'SF Mono',Monaco,monospace;font-size:11.5px}
+
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}.grid-2col{grid-template-columns:1fr}
+  .hero h1{font-size:22px}.nav button{padding:6px 10px;font-size:11.5px}
+  .compare-table{font-size:10.5px}
+  .compare-table td,.compare-table th{padding:6px 8px}
+}
+#searchWrap{margin:0 auto 18px}
+#searchInput:focus{outline:none}
+#searchWrap:focus-within{border-color:var(--accent)!important;background:#fff}
+#searchResults .sr-item{padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .1s;font-size:13px}
+#searchResults .sr-item:hover{background:#f5f5f7}
+#searchResults .sr-item .sr-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+#searchResults .sr-item .sr-text{flex:1;min-width:0}
+#searchResults .sr-item .sr-title{font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#searchResults .sr-item .sr-hint{font-size:11px;color:var(--sub);margin-top:1px}
+#searchResults .sr-item mark{background:#fff3a0;border-radius:2px;color:inherit;padding:0 1px}
+#searchResults .sr-empty{padding:24px 14px;text-align:center;color:var(--sub);font-size:13px}
+#searchResults .sr-cat{font-size:10.5px;font-weight:600;color:var(--sub);padding:8px 14px 4px;text-transform:uppercase;letter-spacing:.5px}
+@media(max-width:640px){
+  #searchWrap{max-width:100%!important;margin:0 12px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🖥 MacBook 深度上手指南</h1>
+  <p>从零到熟练 · 图标交互驱动 · 覆盖日常 95% 的操作场景</p>
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Search -->
+<div id="searchWrap" style="max-width:480px;margin:0 auto 18px;position:relative">
+  <div style="display:flex;align-items:center;background:#f0f0f2;border-radius:12px;padding:0 14px;height:40px;border:1.5px solid transparent;transition:.2s">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input id="searchInput" type="text" placeholder="搜索功能、快捷键、概念..." style="flex:1;border:none;background:none;font-size:13.5px;color:#1d1d1f;margin-left:8px;outline:none;font-family:inherit">
+    <kbd id="searchShortcut" style="font-size:10.5px;color:#999;background:#e8e8ea;padding:2px 6px;border-radius:5px;display:none">/</kbd>
+  </div>
+  <div id="searchResults" style="display:none;position:absolute;top:46px;left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);border:1px solid #e0e0e0;max-height:400px;overflow-y:auto;z-index:9999;padding:6px 0"></div>
+</div>
+<!-- Inline search - runs immediately after DOM elements exist -->
+<script>
+(function(){
+  var si=document.getElementById('searchInput');
+  var sr=document.getElementById('searchResults');
+  if(!si||!sr){console.error('[Search] Elements not found! input:',!!si,'results:',!!sr);return;}
+  var timer=null;
+  console.log('[Search] ✅ Elements found, initializing...');
+  si.addEventListener('input',function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){run(si.value.trim());},200);
+  });
+  sr.addEventListener('mousedown',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==si){e.preventDefault();si.focus();}
+    if(e.key==='Escape'){si.blur();sr.style.display='none';}
+  });
+  function run(q){
+    if(!q){sr.style.display='none';return;}
+    var kw=q.toLowerCase();
+    var results=[];
+    // Scan all sections for cards
+    var secs=['gestures','shortcuts','concepts','finder','workflows','terminal','tips','ecosystem','software'];
+    var cnames={'gestures':'👆 触控板','shortcuts':'⌨️ 快捷键','concepts':'💡 概念','finder':'📁 访达','workflows':'⚡ 工作流','terminal':'💻 终端','tips':'🔧 技巧','ecosystem':'🎯 高频操作','software':'📦 必装软件'};
+    secs.forEach(function(tab){
+      var sec=document.getElementById('section-'+tab);
+      if(!sec)return;
+      sec.querySelectorAll('.concept-card,.gesture-card,.workflow-card,.key-card').forEach(function(card,i){
+        var tel=card.querySelector('.gesture-name,.key-caption,.concept-title,h4');
+        if(!tel)return;
+        var t=tel.textContent.trim();
+        if(!t)return;
+        if(t.toLowerCase().indexOf(kw)>-1){
+          results.push({tab:tab,name:t,cname:cnames[tab]||tab,card:card,idx:i});
+        }
+      });
+    });
+    render(results.slice(0,10));
+    console.log('[Search] query:',q,'→ found:',results.length,'items');
+  }
+  function render(items){
+    sr.innerHTML='';
+    if(!items.length){
+      sr.innerHTML='<div style="padding:20px;text-align:center;color:#999;font-size:13px">未找到相关内容</div>';
+      sr.style.display='block';
+      return;
+    }
+    var lc='';
+    items.forEach(function(it){
+      if(it.cname!==lc){
+        var d=document.createElement('div');
+        d.style.cssText='font-size:11px;font-weight:600;color:#999;padding:6px 14px 2px;text-transform:uppercase;letter-spacing:.5px';
+        d.textContent=it.cname;
+        sr.appendChild(d);
+        lc=it.cname;
+      }
+      var row=document.createElement('div');
+      row.style.cssText='padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:#1d1d1f;transition:background .1s';
+      row.onmouseenter=function(){this.background='#f5f5f7';};
+      row.onmouseleave=function(){this.background='';};
+      row.innerHTML='<span style="color:#0071e3;font-weight:600;margin-right:4px">▸</span><span>'+it.name+'</span>';
+      (function(item){row.addEventListener('click',function(){
+        go(item.tab,item.card);
+      });})(it);
+      sr.appendChild(row);
+    });
+    sr.style.display='block';
+  }
+  function go(tab,card){
+    sr.style.display='none';
+    // Switch tab
+    var btns=document.querySelectorAll('#navTabs button');
+    for(var b=0;b<btns.length;b++){
+      if(btns[b].dataset.tab===tab){btns[b].click();break;}
+    }
+    setTimeout(function(){
+      if(card.classList.contains('gesture-card')){
+        if(typeof expandedCard!=='undefined'&&expandedCard&&expandedCard!==card)expandedCard.classList.remove('expanded');
+        card.classList.add('expanded');
+        if(typeof expandedCard!=='undefined')expandedCard=card;
+      }else{
+        card.classList.add('open');
+      }
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+    },350);
+    si.value='';
+    si.blur();
+  }
+  console.log('[Search] ✅ Ready!');
+})();
+</script>
+
+<div class="nav" id="navTabs">
+  <button class="active" data-tab="gestures">触控板手势</button>
+  <button data-tab="shortcuts">快捷键大全</button>
+  <button data-tab="concepts">核心概念</button>
+  <button data-tab="finder">访达深度用</button>
+  <button data-tab="workflows">高效工作流</button>
+  <button data-tab="terminal">终端入门</button>
+  <button data-tab="tips">隐藏技巧</button>
+  <button data-tab="ecosystem">高频操作</button>
+  <button data-tab="software">必装软件</button>
+</div>
+
+<!-- ==================== SECTION 1: GESTURES ==================== -->
+<div class="section active" id="section-gestures">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 4V2m8 2V2"/></svg>
+    触控板手势完全指南
+  </h2>
+  <p class="section-subtitle">点击卡片查看手指动画演示 + 详细说明 + 实际使用场景</p>
+
+  <div class="cat-label">👆 基础操作</div>
+  <div class="grid" id="gestureGridBasic"></div>
+
+  <div class="cat-label">✌️ 双指手势</div>
+  <div class="grid" id="gestureGridTwo"></div>
+
+  <div class="cat-label">🖐️ 三指 / 四指手势</div>
+  <div class="grid" id="gestureGridThreeFour"></div>
+
+  <div class="cat-label">💪 Force Touch（力度感应）</div>
+  <div class="grid" id="gestureGridForce"></div>
+
+  <div class="tip-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+    自定义所有手势：打开 <strong>系统设置 → 触控板 → 手势</strong>，每个手势都可以改成你顺手的组合
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: SHORTCUTS ==================== -->
+<div class="section" id="section-shortcuts">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+    快捷键大全 — 按场景分类
+  </h2>
+  <p class="section-subtitle">不用全记，先挑跟你日常工作相关的练熟</p>
+
+  <div class="cat-label">📋 通用编辑</div>
+  <div class="grid" id="sc-edit"></div>
+
+  <div class="cat-label">🔄 应用管理</div>
+  <div class="grid" id="sc-app"></div>
+
+  <div class="cat-label">📸 截图 & 录屏</div>
+  <div class="grid" id="sc-screen"></div>
+
+  <div class="cat-label">🔍 搜索 & 导航</div>
+  <div class="grid" id="sc-nav"></div>
+
+  <div class="cat-label">⌨️ 文本光标</div>
+  <div class="grid" id="sc-cursor"></div>
+
+  <div class="cat-label">🖥 系统级</div>
+  <div class="grid" id="sc-system"></div>
+
+  <div class="cat-label">⌨️ 功能键 F1–F12</div>
+  <div class="grid" id="sc-fn"></div>
+
+  <div class="tip-box tip-success">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <strong>最高优先记住的 5 个快捷键：</strong>⌘+Space / ⌘+Tab / ⌘+Q / ⌘+W / ⌘+Shift+4 —— 这五个覆盖了 80% 的日常操作
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: CONCEPTS ==================== -->
+<div class="section" id="section-concepts">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+    macOS 核心概念 — 从 Windows 思维转换
+  </h2>
+  <p class="section-subtitle">理解这些，比背一百个快捷键更有价值</p>
+
+  <div class="grid" id="conceptGrid"></div>
+
+  <div style="margin-top:24px">
+    <div class="cat-label">🔄 Windows vs macOS 对照表</div>
+    <div style="background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden">
+      <table class="compare-table">
+        <thead><tr><th style="width:25%">概念</th><th class="win-col">Windows</th><th class="mac-col">macOS</th></tr></thead>
+        <tbody>
+          <tr><td><strong>文件管理</strong></td><td>资源管理器 (Win+E)</td><td>Finder 访达</td></tr>
+          <tr><td><strong>应用启动</strong></td><td>开始菜单</td><td>Dock 栏 + Launchpad + Spotlight</td></tr>
+          <tr><td><strong>全局搜索</strong></td><td>开始菜单搜索</td><td>Spotlight (⌘+空格)</td></tr>
+          <tr><td><strong>控制面板</strong></td><td>设置 / 控制面板</td><td>系统设置（或设置）</td></tr>
+          <tr><td><strong>任务栏</strong></td><td>底部任务栏</td><td>Dock + 菜单栏</td></tr>
+          <tr><td><strong>剪切</strong></td><td>Ctrl+X</td><td>无原生剪切！用 ⌘+C → 目标位置 ⌘+⌥+V 移动</td></tr>
+          <tr><td><strong>删除</strong></td><td>Delete 直接删</td><td>先入废纸篓（可恢复），⌘+Delete</td></tr>
+          <tr><td><strong>关闭程序</strong></td><td>右上角 × 就关了</td><td>× 只关窗口，⌘+Q 才真正退出</td></tr>
+          <tr><td><strong>多任务视图</strong></td><td>任务视图 (Win+Tab)</td><td>Mission Control（三指上滑）</td></tr>
+          <tr><td><strong>虚拟桌面</strong></td><td>虚拟桌面 (Ctrl+Win+D)</td><td>桌面（Mission Control 里创建）</td></tr>
+          <tr><td><strong>命令行</strong></td><td>CMD / PowerShell</td><td>终端 (Terminal.app) / zsh</td></tr>
+          <tr><td><strong>包管理器</strong></td><td>winget / choco</td><td>Homebrew (brew)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: FINDER ==================== -->
+<div class="section" id="section-finder">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    Finder 访达 — 深度使用指南
+  </h2>
+  <p class="section-subtitle">大多数人只用了 Finder 10% 的能力</p>
+
+  <div class="grid grid-2col" id="finderGrid"></div>
+</div>
+
+<!-- ==================== SECTION 5: WORKFLOWS ==================== -->
+<div class="section" id="section-workflows">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    高效工作流 — 实战组合拳
+  </h2>
+  <p class="section-subtitle">单个快捷键是招式，组合起来才是武功</p>
+
+  <div id="workflowGrid"></div>
+</div>
+
+<!-- ==================== SECTION 6: TERMINAL ==================== -->
+<div class="section" id="section-terminal">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    终端入门 — 不写代码也能用的命令
+  </h2>
+  <p class="section-subtitle">终端不是程序员的专利，它是效率放大器</p>
+
+  <div class="grid" id="termGrid"></div>
+
+  <div style="margin-top:20px">
+    <div class="cat-label">🎯 最实用的 10 个命令（复制即用）</div>
+    <div class="term-block"><div class="term-line"><span class="comment"># ====== 文件操作 ======</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">cd ~/Desktop</span>                    <span class="comment"># 切换到桌面</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">ls -la</span>                        <span class="comment"># 显示所有文件（含隐藏的）</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">du -sh * | sort -hr | head -15</span> <span class="comment"># 文件夹大小排序</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">open .</span>                         <span class="comment"># 在 Finder 中打开当前目录</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">mkdir new-folder &amp;&amp; cd $_</span>     <span class="comment"># 创建并进入新文件夹</span></div>
+<div class="term-line">&nbsp;</div>
+<div class="term-line"><span class="comment"># ====== 系统信息 ======</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">system_profiler SPHardwareDataType</span> <span class="comment"># 查看硬件配置</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">df -h /</span>                        <span class="comment"># 查看磁盘使用情况</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">uptime</span>                         <span class="comment"># 开机多久了、负载情况</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">networksetup -listallhardwareports</span> <span class="comment"># 查看网络接口信息</span></div>
+<div class="term-line">&nbsp;</div>
+<div class="term-line"><span class="comment"># ====== 实用工具 ======</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">say "done"</span>                     <span class="comment"># 让 Mac 语音提醒"完成了"</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">pbpaste | wc -l</span>              <span class="comment"># 数剪贴板里有多少行文字</span></div>
+<div class="term-line"><span class="prompt">~ </span><span class="cmd">echo "text" | pbcopy</span>            <span class="comment"># 把文本复制到剪贴板</span></div>
+</div>
+  </div>
+
+  <div class="tip-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+    打开终端：按 <code>⌘+空格</code> → 输入「终端」→ 回车。或者直接在 Spotlight 里搜「Terminal」
+  </div>
+</div>
+
+<!-- ==================== SECTION 7: TIPS ==================== -->
+<div class="section" id="section-tips">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    隐藏技巧 — 新手不知道的那些事
+  </h2>
+  <p class="section-subtitle">知道这些的人看起来像用了十年 Mac</p>
+
+  <div class="grid" id="tipsGrid"></div>
+</div>
+
+<!-- ==================== SECTION 8: ECOSYSTEM HIGH-FREQ ==================== -->
+<div class="section" id="section-ecosystem">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="1"/></svg>
+    高频操作 — 小红书反复提到的那些
+  </h2>
+  <p class="section-subtitle">新手必设 + 桌面效率 + 苹果生态联动</p>
+
+  <div class="cat-row" style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap">
+    <span class="cat-tag">桌面效率</span>
+    <span class="cat-tag">系统设置</span>
+    <span class="cat-tag">苹果生态</span>
+    <span class="cat-tag">浏览器</span>
+    <span class="cat-tag">输入技巧</span>
+  </div>
+
+  <div class="grid" id="ecoGrid"></div>
+</div>
+
+<!-- ==================== SECTION 9: SOFTWARE ==================== -->
+<div class="section" id="section-software">
+  <h2 class="section-title">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 2v20M2 8h20M2 16h20"/></svg>
+    必装软件 — 提升 Mac 使用感的神器
+  </h2>
+  <p class="section-subtitle">来自小红书高赞笔记精选 · 点击卡片查看安装方式</p>
+
+  <div class="cat-row" style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap">
+    <span class="cat-tag">免费必装</span>
+    <span class="cat-tag">浏览器</span>
+    <span class="cat-tag">下载/解压</span>
+    <span class="cat-tag">剪辑/播放</span>
+    <span class="cat-tag">效率工具</span>
+    <span class="cat-tag">付费推荐</span>
+  </div>
+
+  <div class="grid" id="softGrid"></div>
+</div>
+
+<div class="footer">
+  <div>持续练习比一次看完更有效 —— 每天掌握一个新操作就够了</div>
+  <div class="cmd-badge">⌘ Space → 开始搜索一切</div>
+</div>
+
+<script>
+// ============================================================
+// DATA LAYER
+// ============================================================
+
+// ---- Gestures Data ----
+const gestureData = {
+  basic: [
+    {name:'轻点点击',desc:'开启后碰一下就点，不用物理按下',keys:['单指轻触'],anim:'tap',badge:'必设',
+      detail:`<strong>为什么一定要开？</strong>默认情况下你需要把整个触控板按下去才算点击，长期使用对手指关节不好。开启「轻点来点击」后，手指轻轻一碰就完成点击——更快、更省力、更安静。<br><br>
+      📍 开启路径：<code>系统设置 → 触控板 → 轻点来点击</code>`,
+      usecase:'场景：每天几百次点击操作，累积下来能省不少力气'},
+    {name:'右键菜单',desc:'调出上下文菜单（复制/重命名等）',keys:['双指轻点','或','Control+单指'],anim:'rightClick',badge:'高频',
+      detail:`没有右键键怎么办？两种方式：<br>
+      • <strong>双指同时轻点</strong> — 最常用的方式<br>
+      • <strong>按住 Control 再单击</strong> — 备选方案<br><br>
+      右键菜单在不同地方有不同的选项：<br>
+      • 桌面空白处：新建文件夹、更改桌面背景<br>
+      • 文件上：复制、移到、共享、显示简介<br>
+      • 文件夹上：在终端中打开（装了工具的话）、排序方式`,
+      usecase:'场景：想给文件改名字？右键 → 重命名，比进详情页快多了'},
+  ],
+  two: [
+    {name:'滚动页面',desc:'上下左右翻页浏览内容',keys:['双指滑动'],anim:'scroll',badge:'基础',
+      detail:`<strong>方向直觉：</strong>手指往下滑 = 页面往下滚 = 内容往上走。跟手机一样自然。<br><br>
+      <strong>高级用法：</strong><br>
+      • <strong>水平滚动：</strong>双指左右滑动（在宽页面/表格中很有用）<br>
+      • <strong>惯性滚动：</strong>快速滑动后松手，页面会继续滚一段距离<br>
+      • <strong>精细控制：</strong>慢速小幅度移动 = 精细滚动`,
+      usecase:'场景：看长文档、网页、代码时最常用的手势'},
+    {name:'捏合缩放',desc:'放大缩小图片/地图/文档',keys:['两指捏合/张开'],anim:'pinch',badge:'高频',
+      detail:`就像在 iPhone 上缩放图片一样。<br><br>
+      支持缩放的地方：<br>
+      • <strong>照片 app</strong> — 查看照片细节<br>
+      • <strong>地图</strong> — 缩放地图范围<br>
+      • <strong>Safari/Chrome</strong> — 整页缩放<br>
+      • <strong>PDF 预览</strong> — 看清小字<br>
+      • <strong>预览 (Preview)</strong> — 查看 PDF 和图片`,
+      usecase:'场景：收到一张大图想看细节，两指张开放大'},
+  ],
+  threefour: [
+    {name:'三指拖拽',desc:'移动窗口/选中文字块/拖动项目',keys:['三指按住+移动'],anim:'threeDrag',badge:'推荐',
+      detail:`<strong>传统方式 vs 三指拖拽：</strong><br>
+      传统：食指按下不松 → 同时移动手指 → 容易触发意外点击<br>
+      三指：三根手指一起按住再动 → 更稳、更可控<br><br>
+      可以用来：<br>
+      • 拖动窗口标题栏来移动窗口<br>
+      • 在文本中选择一段话<br>
+      • 在 Finder 中拖动文件到其他位置`,
+      usecase:'场景：选一大段文字时，三指拖拽比精确定位光标方便得多'},
+    {name:'Mission Control',desc:'鸟瞰所有打开的窗口和桌面',keys:['三指向上扫'],anim:'mission',badge:'核心',
+      detail:`<strong>Mission Control 是什么？</strong><br>
+      一个让你「一眼看到全部」的全局视图。所有打开的窗口会平铺排列，上方还有各个桌面的缩略图。<br><br>
+      <strong>你能做什么：</strong><br>
+      • 快速找到被遮挡的窗口 — 一眼看到<br>
+      • 把某个窗口拖到另一个桌面 — 整理工作区<br>
+      • 创建新桌面 — 把不同类型的工作分开<br>
+      • 点击任意窗口缩略图 → 直接跳转过去<br><br>
+      <strong>键盘替代：</strong>F3 键（或 Control+↑）`,
+      usecase:'场景：开了十几个窗口找不到你要的那个？三指上滑，一目了然'},
+    {name:'切换桌面',desc:'在多个虚拟桌面间快速跳转',keys:['三/四指左右扫'],anim:'switchDesk',badge:'多任务',
+      detail:`<strong>什么是虚拟桌面？</strong><br>
+      相当于你有好几个「独立屏幕」，每个上面放不同的东西。<br><br>
+      <strong>推荐用法：</strong><br>
+      • 桌面 1：浏览器 + 即时通讯<br>
+      • 桌面 2：代码编辑器 / 写作工具<br>
+      • 桌面 3：邮件 / 日历<br>
+      • 桌面 4：娱乐 / 音乐<br><br>
+      这样切换桌面 = 切换工作状态，不会互相干扰。<br><br>
+      <strong>创建方法：</strong>在 Mission Control 上方点 「+」号`,
+      usecase:'场景：工作时不想看到微信弹窗？把微信放另一个桌面'},
+    {name:'全屏切换',desc:'让应用占满整屏 / 退出全屏',keys:['四指张开/捏合'],anim:'fullscreen',badge:'专注',
+      detail:`<strong>全屏模式的优点：</strong><br>
+      • 无干扰 — 菜单栏和 Dock 自动隐藏<br>
+      • 专注写作/阅读/视频体验<br>
+      • 全屏后的应用会自动成为独立的桌面<br><br>
+      <strong>注意：</strong>全屏后要切出去需要用 ⌘+Tab 或三指左右滑，因为 Dock 隐藏了。<br><br>
+      <strong>哪些应用适合全屏：</strong>写作、编程、看视频、做 PPT`,
+      usecase:'场景：写报告的时候全屏，避免被消息打扰'},
+    {name:'Launchpad',desc:'显示所有已安装的应用（iOS 风格）',keys:['五指捏合','或','Dock 图标'],anim:'launchpad',badge:'启动',
+      detail:`<strong>Launchpad 是什么？</strong><br>
+      一个类似 iPhone 主屏幕的应用网格视图，展示你 Mac 上安装的所有 app。<br><br>
+      <strong>怎么打开：</strong><br>
+      • 手势：拇指和其他四指捏合<br>
+      • 点击 Dock 里的火箭图标（🚀）<br>
+      • 四指合拢 pinch<br><br>
+      <strong>操作：</strong><br>
+      • 左右滑动切换页<br>
+      • 长按图标 → 进入编辑模式 → 可拖动排列/创建文件夹<br>
+      • 直接输入名字快速查找`,
+      usecase:'场景：刚装了个 app 找不到在哪？打开 Launchpad 一眼看到全部'},
+  ],
+  force: [
+    {name:'Force Touch 按压',desc:'用力按压触控板，触发深度交互',keys:['用力按压'],anim:'forcePress',badge:'独门',
+      detail:`<strong>你的触控板不只是表面可以点——它能感知力度。</strong><br><br>
+      Force Touch 能做什么：<br>
+      • <strong>链接预览：</strong>用力按压链接 → 弹出预览卡片，不离开当前页面<br>
+      • <strong>地址预览：</strong>按压地址 → 地图预览位置<br>
+      • <strong>快速查词：</strong>按压英文单词 → 弹出词典释义<br>
+      • <strong>媒体快进：</strong>在进度条上按压 → 播放速度加快<br>
+      • <strong>标注：</strong>在 PDF/图片上按压 → 进入标注模式<br>
+      • <strong>通知中心：</strong>用力按压 Dock 右侧区域<br>
+      • <strong>日历事件：</strong>按压日期 → 创建事件<br><br>
+      💡 <strong>提示：</strong>如果觉得太灵敏或不灵敏，可以在系统设置里调整`,
+      usecase:'场景：看到一个英文单词不认识？按压它，秒出释义'},
+    {name:'Quick Look 预览',desc:'按空格键或用力按压快速预览文件',keys:['空格键','或','Force Touch'],anim:'quicklook',badge:'神器',
+      detail:`<strong>这是 macOS 最高效的功能之一，没有之一。</strong><br><br>
+      选中任何文件 → 按空格 → 立刻预览内容，不用打开应用。<br><br>
+      支持预览的格式：<br>
+      • 📄 文档：PDF、Word、Pages、TXT<br>
+      • 🖼️ 图片：JPG/PNG/GIF/HEIC/RAW<br>
+      • 🎬 视频：MP4/MOV/AVI（可播放）<br>
+   🎵 音频：MP3/AAC/WAV（可播放）<br>
+      • 📦 压缩包：ZIP 内文件列表<br>
+      • 💻 代码文件：语法高亮预览<br>
+      • 📊 表格：Excel/Numbers<br><br>
+      预览状态下还能：<br>
+      • 空格 → 全屏预览<br>
+      • ↑ ↓ → 上一个/下一个文件<br>
+      • ⌘+O → 用默认应用打开`,
+      usecase:'场景：在一堆文件里找东西，快速翻阅不用一个个双击打开'},
+  ],
+};
+
+// ---- Shortcuts by category ----
+const shortcutData = {
+  edit:[
+    {keys:['⌘','C'],caption:'复制',desc:'文件或文本',extra:'⌘+Shift+C 复制路径（Finder 中）'},
+    {keys:['⌘','V'],caption:'粘贴',extra:'⌘+Option+V = 移动粘贴（代替剪切）'},
+    {keys:['⌘','⌫'],caption:'移到废纸篓',desc:'删除文件/文件夹',extra:'⌘+⇧+⌫ = 立刻清掉不弹确认框'},
+    {keys:['⌘','Z'],caption:'撤销',extra:'⌘+Shift+Z 或 ⌘+Y = 重做（反撤销）'},
+    {keys:['⌘','A'],caption:'全选',extra:'连按三次选择一行；连按四次选整段'},
+    {keys:['⌘','D'],caption:'复制书签/收藏',desc:'Safari 中复制网址'},
+    {keys:['⌘','F'],caption:'查找/搜索',extra:'⌘+G 查找下一处；⌘+Shift+G 查找上一处'},
+    {keys:['⌘','H'],caption:'隐藏当前应用',extra:'⌘+Option+H = 隐藏其他所有应用'},
+    {keys:['⌘',';'],caption:'检查拼写',extra:'写英文时的拼写检查面板'},
+  ],
+  app:[
+    {keys:['⌘','Q'],caption:'退出应用 ★',desc:'彻底关闭进程（不是关窗口！）',extra:'⌘+Q 后应用从内存消失'},
+    {keys:['⌘','W'],caption:'关闭窗口',desc:'只关闭窗口，应用还在运行',extra:'注意：Mac 关窗口 ≠ 退出应用'},
+    {keys:['⌘','Tab'],caption:'切换应用 ★',desc:'按住不放 + Tab 选择，松开跳转',extra:'⌘+Shift+Tab 反向切换；⌘+` 同应用内切窗口'},
+    {keys:['⌘','N'],caption:'新建',desc:'新文件/新窗口',extra:''},
+    {keys:['⌘',','],caption:'偏好设置 ★',desc:'打开当前 app 的设置页',extra:'几乎所有 app 都支持'},
+    {keys:['⌘','S'],caption:'保存',extra:'⌘+Shift+S 另存为；⌘+Option+S 存储为 Web'},
+    {keys:['⌘','P'],caption:'打印',extra:'⌘+Shift+P 打印预览（部分 app）'},
+    {keys:['⌘','M'],caption:'最小化',desc:'收进 Dock',extra:'Option+点击最小化按钮 = 最小化全部'},
+    {keys:['⌘','⇧','4'],caption:'区域截图',desc:'框选截图区域'},
+    {keys:['⌘','⇧','5'],caption:'截图工具 ★',desc:'录屏/延时/全屏/区域/窗口截图'},
+    {keys:['⌘','⇧','3'],caption:'截取全屏',desc:'保存到桌面'},
+  ],
+  screen:[
+    {keys:['⌘','⇧','3'],caption:'全屏截图',desc:'保存 PNG 到桌面',extra:'⌘+Control+Shift+3 = 截图到剪贴板'},
+    {keys:['⌘','⇧','4'],caption:'区域截图',desc:'鼠标变成十字准星框选',extra:'按空格键可切换为窗口截图模式'},
+    {keys:['⌘','⇧','5'],caption:'截图工具 ★',desc:'功能最全面的截图入口',extra:'支持：录屏、定时截图、显示鼠标指针等'},
+    {keys:['⌘','Control','⇧','3/4'],caption:'截图到剪贴板',desc:'不存文件，直接粘贴使用',extra:'适合：马上要粘贴到聊天/文档里的场景'},
+  ],
+  nav:[
+    {keys:['⌘','Space'],caption:'Spotlight ★',desc:'全局搜索一切',extra:'搜应用名/文件/计算/翻译/汇率/天气'},
+    {keys:['⌘','L'],caption:'聚焦地址栏',desc:'Safari/Chrome 中',extra:'输入 URL 或搜索词，回车直达'},
+    {keys:['⌘','T'],caption:'新建标签页',desc:'浏览器中',extra:'⌘+Shift+T 恢复刚关闭的标签页'},
+    {keys:['⌘','R'],caption:'刷新页面',extra:'⌘+Shift+R 强制刷新（忽略缓存）'},
+    {keys:['⌘','[ / ]'],caption:'前进/后退',desc:'浏览器中',extra:'⌘+[ 后退 ⌘+] 前进'},
+    
+    {keys:['⌘','`'],caption:'同应用切窗口 ★',desc:'同一 app 的多个窗口间切换',extra:'⌘+Shift+` 反向切换'},
+    {keys:['⌘','↑'],caption:'回到顶部',desc:'大部分 app 有效',extra:'⌘↓ 回到底部'},
+  ],
+  cursor:[
+    {keys:['⌘','← / →'],caption:'行首/行尾',desc:'光标跳到行首或行尾'},
+    {keys:['⌥','← / →'],caption:'按词跳跃',desc:'每次移动一个完整单词'},
+    {keys:['⌘','⇧','← / →'],caption:'选到行首/行尾',desc:'选中当前位置到行首/尾的文字'},
+    {keys:['⌥','⇧','← / →'],caption:'按词选择',desc:'每次选中一个完整单词'},
+    {keys:['⌘','⇧','↑ / ↓'],caption:'选到文首/文尾',desc:'一键全选大量文本'},
+    {keys:['⌃','A / E'],caption:'行首/行尾',desc:'终端中的光标跳转'},
+    {keys:['⌃','U / K'],caption:'清除行前/行后',desc:'终端中快速删除输入'},
+  ],
+  system:[
+    {keys:['⌘','⌥','Esc'],caption:'强制退出 ★',desc:'卡死的应用强制关闭',extra:'也可以长按 Option 右键 Dock 图标'},
+    {keys:['⌘','⌥','/'],caption:'聚焦搜索帮助',desc:'搜索当前 app 的帮助文档'},
+    {keys:['⌃','⌘','Space'],caption:'表情与符号',desc:'打开字符检视器，选 emoji',extra:'长按可展开更多符号'},
+    {keys:['⌘','⌃','⌫'],caption:'立即清废纸篓',desc:'永久删除（不可恢复！）',extra:'慎用！建议先检查废纸篓内容'},
+    {keys:['⌘','⇧','.'],caption:'显隐隐藏文件',desc:'Finder 中显示以 . 开头的文件',extra:''},
+    {keys:['⌘','⌥','D'],caption:'显隐 Dock',desc:'需要更大屏幕空间时'},
+    {keys:['⌘','⌥','T'],caption:'工具栏显隐',desc:'Safari/Finder 等'},
+    {keys:['⌃','⌘','Q'],caption:'锁定屏幕',desc:'相当于 Win+L',extra:'⚠️ 注意：有些版本是 ⌘+Ctrl+Q'},
+    {keys:['⌘','⌃','电源'],caption:'重启/关机对话框',desc:'直接弹出电源菜单'},
+    {keys:['F11 / F12'],caption:'音量调节',desc:'按住 Shift = 微调（静音模式也生效）'},
+    {keys:['⌘',' brightness±'],caption:'亮度调节',desc:'外接键盘可能不支持'},
+  ],
+  fn:[
+    {keys:['F1'],caption:'亮度降低',desc:'默认：降低屏幕亮度',extra:'Fn+F1 = 真正的 F1 功能键'},
+    {keys:['F2'],caption:'亮度提高',desc:'默认：提高屏幕亮度',extra:''},
+    {keys:['F3'],caption:'调度中心',desc:'默认：Mission Control 平铺所有窗口',extra:'Fn+F3 = 真正的 F3 键'},
+    {keys:['F4'],caption:'启动台',desc:'默认：Launchpad 网格展示所有 app',extra:'Fn+F4 = 真正的 F4 键'},
+    {keys:['F5'],caption:'键盘背光 -',desc:'部分机型支持，降低键盘背光',extra:'默认行为因机型而异'},
+    {keys:['F6'],caption:'键盘背光 +',desc:'部分机型支持，提高键盘背光',extra:''},
+    {keys:['F7'],caption:'音乐倒回',desc:'默认：媒体后退',extra:'在音乐 app 中生效'},
+    {keys:['F8'],caption:'播放/暂停',desc:'默认：播放或暂停媒体',extra:''},
+    {keys:['F9'],caption:'音乐快进',desc:'默认：媒体前进',extra:'在音乐 app 中生效'},
+    {keys:['F10'],caption:'静音',desc:'默认：静音/取消静音',extra:'按住 ⇧ 微调（静音模式也生效）'},
+    {keys:['F11'],caption:'音量 -',desc:'默认：降低音量',extra:''},
+    {keys:['F12'],caption:'音量 +',desc:'默认：提高音量',extra:'长按可快速连续调节'},
+  ],
+};
+
+// Clean up shortcuts - remove any invalid entries
+Object.keys(shortcutData).forEach(cat => {
+  shortcutData[cat] = shortcutData[cat].filter(s => s && s.keys && s.caption);
+});
+
+// ---- Concepts ----
+const concepts = [
+  {icon:'🚢',iconBg:'#e8f2ff',title:'Dock 栏',brief:'底部的应用快速访问区',
+    detail:`<strong>Dock 是什么？</strong>屏幕底部那一排应用图标，是 macOS 的应用启动和管理中心。<br><br><strong>基础操作：</strong><br>• 单击图标 → 打开应用（或切到已有窗口）<br>• 图标下有小圆点 ● → 该应用正在运行<br>• 右键图标 → 退出应用 / 选项 / 最近打开的文件<br>• 拖动图标 → 重新排序 Dock 上的位置<br>• 拖文件到图标 → 用该应用打开这个文件<br><br><strong>进阶技巧：</strong><br>• 从 Finder 拖应用图标到 Dock → 固定常用应用<br>• 拖出 Dock → 移除（应用本身不会被删）<br>• 分隔线左侧 = 系统应用，右侧 = 用户添加的应用<br>• 右键分隔线 → 设置：大小/位置/自动隐藏/效果`},
+  {icon:'📂',iconBg:'#e8fce8',title:'Finder 访达',brief:'macOS 的文件资源管理器',
+    detail:`<strong>Finder = Windows 的资源管理器</strong>，但设计哲学完全不同。<br>· 四大视图模式：<br>• 图标视图 — 大图标，适合看图片/文件夹<br>• 列表视图 — 详细信息，可按名称/日期/大小排序<br>• 分栏视图 — 左侧边栏层级导航，适合深目录结构<br>• 画廊视图 — 大图+元数据，适合照片/设计稿<br><br><strong>侧边栏定制：</strong><br>• 拖拽文件夹到侧边栏 → 固定快捷入口<br>• Finder → 设置 → 边栏 → 勾选想要的项目<br><br><strong>标签页：</strong>⌘+T 新建标签，像浏览器一样多标签管理文件`},
+  {icon:'🔍',iconBg:'#fff8e8',title:'Spotlight 聚焦',brief:'⌘+空格，搜索一切',
+    detail:`<strong>Spotlight 可能是你每天用得最多的功能。</strong><br><br><strong>基本用法：</strong><br>• ⌘+空格 唤起 → 输入关键词 → 回车执行<br>• 搜应用名 → 回车打开（最快的方式启动 app）<br>• 搜文件名 → 几乎秒找到（索引了全盘）<br>• 搜设置项 → 直接跳到对应设置页<br><br><strong>超能力：</strong><br>• 输入算式 <code>23*45+67</code> → 出结果 <code>1082</code><br>• 输入单位 <code>100km in miles</code> → 自动换算<br>• 输入汇率 <code>100 USD to CNY</code> → 实时汇率<br>• 输入天气/股票/翻译 → 直接给出答案<br>• 输入定义 <code>define serendipity</code> → 英文释义<br><br><strong>设置调整：</strong>系统设置 → Siri与聚焦 → 控制搜索范围`},
+  {icon:'🖼️',iconBg:'#f8e8fc',title:'Mission Control',brief:'全局窗口管理中枢',
+    detail:`<strong>一句话解释：</strong>把所有窗口平铺在你面前，一眼看清一切。<br><br><strong>三种唤起方式：</strong><br>• 触控板：三指向上扫<br>• 键盘：F3（或 Control+↑）<br>• 触控条（如果有）：Mission Control 按钮<br><br><strong>界面组成：</strong><br>• 中间区域：所有窗口的实时缩略图（可点击跳转）<br>• 顶部区域：各个桌面的缩略图（Desktop 1, 2, 3...）<br>• 上方的「+」：创建新的虚拟桌面<br><br><strong>实战用法：</strong><br>• 开会前 → Mission Control → 把无关窗口拖到别的桌面<br>• 多项目并行 → 每个项目一个桌面，干净利落<br>• 投屏演示 → 把演示窗口单独放一个桌面`},
+  {icon:'🍎',iconBg:'#ffe8e8',title:'菜单栏',brief:'macOS 最独特的 UI 元素',
+    detail:`<strong>菜单栏 = 屏幕最顶部的那个横条</strong><br><br><strong>从左到右的结构：</strong><br><br>① 苹果 logo <strong></strong><br>  关于本机 / 系统设置 / 强制退出 / 休眠 / 重启 / 关机<br>② 应用菜单（当前活跃应用的菜单项）<br>  文件 / 编辑 / 显示 / 窗口 / 帮助...<br>③ 其他应用的菜单栏项<br>  各自 app 放在这里的工具/状态信息<br>④ 右侧状态栏<br>  WiFi / 蓝牙 / 电池 / 时间 / 输入法 / Spotlight 图标...<br><br><strong>关键认知：</strong>菜单栏属于「当前活动应用」，不是固定的！切换应用后，中间那段菜单会跟着变。`},
+  {icon:'🗑️',iconBg:'#f0f0f0',title:'废纸篓',brief:'安全删除的第一站',
+    detail:`<strong>Mac 的删除机制 = 先回收，再确认</strong><br><br><strong>流程：</strong><br>① 删除文件 → 文件进入废纸篓（可随时恢复）<br>② 清空废纸篓 → 文件才真正从磁盘删除（不可恢复）<br><br><strong>相关操作：</strong><br>• ⌘+Delete → 删到废纸篓<br>• ⌘+Shift+Delete → 清空废纸篓<br>• 点废纸篓图标（不放）→ 选择「清空废纸篓」<br>• 废纸篓内文件 → 拖出来 = 恢复原位<br><br><strong>自动清理：</strong><br>系统设置 → 通用 → 高级 → 可设定「30天后自动清空」<br><br><strong>⚠️ 重要：</strong>废纸篓占磁盘空间！定期检查里面有没有大文件。`},
+  {icon:'📱',iconBg:'#e8f0ff',title:'连续互通 & 随航',brief:'苹果设备之间的魔法联动',
+    detail:`<strong>如果你有 iPhone/iPad，这些功能会让你爽翻天。</strong><br><br><strong>通用剪贴板：</strong><br>Mac 上复制的东西，iPhone 上可以直接粘贴（反之亦然）。要求：同一 WiFi + 登录同一 Apple ID + 开启蓝牙。<br><br><strong>随航 Sidecar：</strong><br>把 iPad 当 Mac 的第二无线显示器。支持有线/无线连接。<br>• 系统设置 → 显示器 → 连接到 iPad<br>• iPad 上可以用 Apple Pencil 作为数位板输入<br><br><strong>AirDrop 隔空投送：</strong><br>Finder 侧边栏点 AirDrop，附近苹果设备之间传文件（无需网络）。<br><br><strong>接力 Handoff：</strong><br>iPhone 上 Safari 看一半的文章，Mac 上可以直接接着看。`},
+];
+
+// ---- Finder Deep Dive ----
+const finderItems = [
+  {icon:'👁️',title:'Quick Look 预览',desc:'空格键预览文件，不用打开应用',
+    detail:`选中任意文件 → 按<strong>空格键</strong> → 立刻看到内容。<br><br>
+    这是 Finder 最强大的功能。PDF、图片、视频、音频、代码文件、压缩包……几乎所有常见格式都能预览。<br><br>
+    <strong>快捷操作：</strong>空格→预览中再按空格→全屏；↑↓切换文件；⌘+O用应用打开。`},
+  {icon:'🏷️',title:'标签 Tags 系统',desc:'用颜色标签分类文件，跨文件夹组织',
+    detail:`<strong>Windows 没有的概念——标签。</strong><br><br>
+    右键文件 → 颜色圆点 → 打标签。一个文件可以有多个标签。<br><br>
+    Finder 侧边栏底部有「所有标签…」→ 点进去看到所有打了某颜色标签的文件集合。<br><br>
+    <strong>实用场景：</strong><br>
+    🔴 红色 = 紧急待处理<br>
+    🟡 黄色 = 进行中<br>
+    🟢 绿色 = 已完成<br>
+    🔵 蓝色 = 参考资料`},
+  {icon:'📋',title:'智能文件夹',desc:'自动收集符合条件的文件，动态更新',
+    detail:`<strong>智能文件夹不是真正的文件夹</strong>——它是一个「搜索条件」的保存结果。<br><br>
+    <strong>创建方法：</strong><br>
+    文件 → 新建智能文件夹 → 设定筛选条件（种类/日期/标签/名称等）→ 存储<br><br>
+    <strong>示例：</strong><br>
+    • 最近 7 天修改的所有文件<br>
+    • 大于 100MB 的所有文件（找大文件神器）<br>
+    • 所有标记为红色的文件<br>
+    • 所有 PDF 文件<br><br>
+    结果会随着文件变化自动更新。`},
+  {icon:'🔗',title:'替身（快捷方式）',desc:'把深层文件/文件夹的"入口"放到桌面，不用每次翻目录',
+    detail:`<strong>🎯 一句话理解：</strong><br>
+    就像在桌面上放一个"传送门"，点击它直接跳到目标文件/文件夹。<br><br>
+    <strong>✨ 怎么做：</strong><br>
+    选中文件/文件夹 → 右键 → <strong>制作替身</strong>（或按住 ⌘+Option 拖拽）<br><br>
+    <strong>💡 实用场景：</strong><br>
+    • 把下载文件夹的替身放桌面 → 点一下就开<br>
+    • 把某个深藏的项目文件夹替身放到桌面<br>
+    • 删除替身 = 只删了传送门，原文件完全不受影响`},
+  {icon:'📦',title:'内置压缩/解压',desc:'不用装 WinRAR，系统自带',
+    detail:`<strong>压缩：</strong><br>
+    选中文件/文件夹 → 右键 → 压缩「xxx」→ 生成 .zip 文件<br><br>
+    <strong>解压：</strong><br>
+    双击 .zip 文件 → 自动解压到同目录<br><br>
+    <strong>支持的格式：</strong>.zip（系统自带）；.rar/.7z/.tar.gz 需要第三方工具（推荐 Keka 或 The Unarchiver）<br><br>
+    <strong>小技巧：</strong><br>
+    预览 .zip 文件可以看到里面的文件列表而不解压。`},
+  {icon:'📋',title:'剪贴板技巧',desc:'不止 ⌘C/⌘V，这些剪贴板用法你一定没用过',
+    detail:`<strong>1️⃣ 跨设备粘贴（苹果全家桶神器）：</strong><br>
+    iPhone 上复制文字/图片 → Mac 上直接 ⌘+V 粘贴<br>
+    （前提：两边都开着 WiFi + 登录同一 Apple ID + 开启"通用剪贴板"）<br><br>
+    <strong>2️⃣ 只粘贴纯文本：</strong><br>
+    ⌘+Option+Shift+V → 去掉所有格式，只粘文字<br>
+    （从网页复制时超有用，不会带过来乱七八糟的样式）<br><br>
+    <strong>3️⃣ 截图自动进剪贴板：</strong><br>
+    ⌘+⇧+Control+3 / 4 → 截图不存文件，直接进剪贴板，⌘V 即可粘贴`},
+];
+
+// ---- Workflows ----
+const workflows = [
+  {
+    title:'📸 截图 → 标注 → 发送（一条龙）',
+    steps:[
+      {num:'1',title:'截取画面',desc:'⌘+⇧+4 框选要截的区域，或 ⌘+⇧+5 打开截图工具',keys:['⌘','⇧','4']},
+      {num:'2',title:'快速标注',desc:'截图缩略图出现在角落 → 点击 → 用画笔/文字/马赛克标注',keys:''},
+      {num:'3',title:'拖到目标',desc:'直接从预览拖到微信/钉钉/邮件/浏览器',keys:'拖拽'},
+    ]
+  },
+  {
+    title:'🔍 找文件 → 预览 → 操作',
+    steps:[
+      {num:'1',title:'Spotlight 搜索',desc:'⌘+空格 → 输入文件名的一部分即可找到',keys:['⌘','Space']},
+      {num:'2',title:'显示位置',desc:'找到后按 ⌘+回车 → 在 Finder 中显示该文件的位置',keys:['⌘','↵']},
+      {num:'3',title:'空格预览',desc:'选中 → 空格 → Quick Look 预览确认是不是你要的',keys:['Space']},
+      {num:'4',title:'操作',desc:'预览中 ⌘+O 打开，或直接拖到目标位置',keys:['⌘','O']},
+    ]
+  },
+  {
+    title:'💻 编程/写作者的高效桌面布局',
+    steps:[
+      {num:'1',title:'分桌面',desc:'Mission Control → 创建 3 个桌面',keys:['F3']},
+      {num:'2',title:'桌面 1',desc:'放浏览器 + 通讯工具（查资料+沟通）',keys:''},
+      {num:'3',title:'桌面 2',desc:'放编辑器/写作工具（专注创作）',keys:''},
+      {num:'4',title:'桌面 3',desc:'放终端/参考文档（辅助工具）',keys:''},
+      {num:'5',title:'快速切换',desc:'三指左右扫在各桌面间穿梭',keys:'三指左右滑'},
+    ]
+  },
+  {
+    title:'📁 文件整理流水线',
+    steps:[
+      {num:'1',title:'批量选中',desc:'点击第一个 → 按住 ⇧ 点最后一个 → 选中连续的一批',keys:['⇧ + Click']},
+      {num:'2',title:'打标签',desc:'选中后右键或拖到 Dock 的文件夹图标',keys:'右键 → 标签'},
+      {num:'3',title:'批量重命名',desc:'选中多个文件 → 右键 → 重命名 → 批量命名（01, 02, 03...）',keys:'右键 → 重命名'},
+      {num:'4',title:'批量移动',desc:'⌘+C → 到目标文件夹 → ⌘+⌥+V（移动粘贴）',keys:['⌘','⌥','V']},
+    ]
+  },
+  {
+    title:'🎬 录屏教程',
+    steps:[
+      {num:'1',title:'打开工具',desc:'⌘+⇧+5 → 截图工具栏出现',keys:['⌘','⇧','5']},
+      {num:'2',title:'选录制模式',desc:'点「录制整个屏幕」或「录制选定部分」',keys:''},
+      {num:'3',title:'开始录制',desc:'点红色录制按钮 → 倒计时 3 秒 → 开始录',keys:''},
+      {num:'4',title:'结束录制',desc:'菜单栏点停止图标 → 自动保存到桌面/指定位置',keys:'⌃+⌥+Esc'},
+    ]
+  },
+];
+
+// ---- Terminal Tips ----
+const termTips = [
+  {icon:'🚀',title:'快速打开终端',desc:'不用每次都去找终端 app',
+    detail:`• <strong>方法一（推荐）：</strong>⌘+空格 → 输入「终端」→ 回车<br>
+    • <strong>方法二：</strong>启动台（Dock 栏火箭图标🚀）→ 搜索「终端」<br>
+    • <strong>VS Code 内置终端：</strong><code>Ctrl+\`</code>（反引号键）<br>
+    • <strong>iTerm2（增强版）：</strong>免费，比自带终端更好用<br>`},
+  {icon:'🎨',title:'自定义外观',desc:'让你的终端好看又好用',color:'#f8e8fc',
+    detail:`• 打开终端 app → 菜单栏「终端」→ 「设置…」<br>
+    • 可以改：字体大小、背景颜色、透明度、光标样式<br>
+    • 推荐设置：字体调大到 14px、半透明背景<br>
+    • 进阶美化：安装 Oh My Zsh + Powerlevel10k 主题`},
+  {icon:'🔒',title:'sudo 权限',desc:'执行需要管理员权限的操作',color:'#ffe8e8',
+    detail:`• 命令前加 <code>sudo</code> = 以管理员身份运行<br>
+    • 例：<code>sudo vim /etc/hosts</code> 编辑系统文件<br>
+    • ⚠️ sudo 后会要求<strong>输入密码</strong>（输入时屏幕不显示字符，这是正常的！输完直接回车）<br>
+    • ⚠️ 不要随便 sudo 不认识的命令！`},
+  {icon:'📦',title:'Homebrew 包管理',desc:'一行命令装软件，Mac 用户的必备工具',color:'#e8fce8',
+    detail:`<strong>🎯 一句话理解：</strong>Homebrew = Mac 的命令行版"应用商店"，免费开源<br><br>
+    <strong>✅ 安装 Homebrew（只需做一次）：</strong><br>
+    第 1 步：打开终端（⌘+空格 → 输入"终端" → 回车）<br>
+    第 2 步：在终端里粘贴这行命令：<br>
+    <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code><br>
+    第 3 步：回车 → 等它跑完（可能要几分钟）<br>
+    第 4 步：按提示操作（可能会让你输两次密码）<br><br>
+    <strong>✨ 装完之后就能用了：</strong><br>
+    • <code>brew install firefox</code> — 安装 Firefox 浏览器<br>
+    • <code>brew search nginx</code> — 搜索软件<br>
+    • <code>brew list</code> — 查看已装的软件<br><br>
+    💡 <strong>小白提示：</strong>如果上面的安装命令报错或看不懂，直接浏览器打开 <a href="https://brew.sh" target="_blank">brew.sh</a> 网站，首页有一行黑色命令框，复制粘贴到终端就行。`},
+  {icon:'🔗',title:'管道 | 组合命令',desc:'把一个命令的结果传给下一个命令处理',color:'#fff8e8',
+    detail:`<strong>🎯 一句话理解：</strong>管道符 <code>|</code> 就像水管——左边的水流到右边。<br><br>
+    <strong>✅ 实用示例（都能直接用）：</strong><br>
+    • <code>ls | wc -l</code> — 数当前文件夹有多少个文件<br>
+    • <code>history | grep "cd"</code> — 搜索你之前用过的 cd 命令<br>
+    • <code>cat file.txt | sort | uniq</code> — 读取文件 → 排序 → 去重<br><br>
+    <strong>💡 小白友好技巧：</strong><br>
+    先试单个命令看看输出长什么样，再用管道组合。比如先输入 <code>ls</code> 看看文件列表，再试 <code>ls | wc -l</code> 数数量。`},
+];
+
+// ---- Hidden Tips ----
+const tips = [
+  {icon:'⌨️',title:'长按修饰键看快捷键',desc:'在部分 app 里长按 ⌘ / ⌥ / ⇧ 键，工具栏和菜单会显示对应的快捷键提示。学新软件的神器。',
+    detail:`<strong>✅ 哪些 app 支持这个功能：</strong><br>
+    • 系统自带 app：备忘录、预览、信息、邮件、Safari<br>
+    • 大部分苹果生态 app（Pages、Numbers、Keynote）<br>
+    • 部分第三方 app（不是所有都支持）<br><br>
+    <strong>🎯 怎么试：</strong><br>
+    打开「备忘录」→ 按住 ⌘ 键不放 → 观察顶部工具栏变化 → 每个按钮旁边会出现快捷键提示<br><br>
+    <strong>💡 如果没反应？</strong><br>
+    说明这个 app 不支持该功能，或者你按的是不匹配的修饰键（试试换 ⌥ 或 ⇧）。这是 macOS 的原生功能，不需要任何设置。`,color:'#e8f2ff'},
+  {icon:'📱',title:'iPhone 连续互通相机',desc:'Mac 上插入图片时可以直接调用 iPhone 拍照/扫描文档，无需数据线。',
+    detail:`<strong>📋 前提条件：</strong><br>
+    • iPhone 在 Mac 附近（蓝牙范围内）<br>
+    • 两台设备登录同一 Apple ID<br>
+    • 都开启了 WiFi 和蓝牙<br><br>
+    <strong>📸 使用方法：</strong><br>
+    第 1 步：Mac 上打开任意支持插入图片的地方（如备忘录、Pages、邮件）<br>
+    第 2 步：点「插入」或「媒体」菜单 → 选择「从 iPhone 导入」→ 「拍照」或「扫描文稿」<br>
+    第 3 步：iPhone 自动弹出相机界面 → 拍照/扫描 → 照片直接出现在 Mac 上<br><br>
+    <strong>🔧 如果找不到"从 iPhone 导入"选项：</strong><br>
+    系统设置 → 通用 → AirDrop 与接力 → 确保「允许接力」已开启`,color:'#e8fce8'},
+  {icon:'🔐',title:'钥匙串密码管理',desc:'Mac 自带密码管理器，所有 Safari 保存的账号密码都在这里。',
+    detail:`<strong>🔑 怎么打开钥匙串：</strong><br>
+    ⌘+空格 → 输入「钥匙串访问」→ 回车（或启动台里搜"钥匙串"）<br><br>
+    <strong>💡 能做什么：</strong><br>
+    • 查看 Safari / Chrome 保存的所有网站密码<br>
+    • 查看保存的 WiFi 密码<br>
+    • 查看 app 的安全证书<br>
+    • 新建/修改自己的密码条目<br><br>
+    <strong>🔐 常用操作：</strong><br>
+    • 找密码：左侧选「密码」类别 → 右上角搜索网站名 → 双击条目 → 点「显示密码」→ 输入 Mac 登录密码<br>
+    • WiFi 密码：左侧选「系统」→ 搜索 WiFi 名 → 同样双击查看<br><br>
+    <strong>☁️ iCloud 钥匙串：</strong><br>
+    开启后密码会同步到 iPhone/iPad，手机上也能自动填充。<br>
+    开启路径：系统设置 → Apple ID → iCloud → 钥匙串`,color:'#fff8e8'},
+  {icon:'⚡',title:'启动项管理',desc:'开机越来越慢？系统设置 → 通用 → 登录项与扩展 → 禁掉不需要开机自启的 app。',color:'#f8e8fc'},
+  {icon:'🎯',title:'预览 = PDF 神器',desc:'不要装 PDF 编辑器！Mac 自带的「预览」app 可以：合并 PDF、拆分 PDF、签名文档（摄像头拍照签名）、标注高亮、调整顺序、删除页面。打开任意 PDF → 工具栏找标记工具。',color:'#ffe8e8'},
+  {icon:'📊',title:'活动监视器',desc:'哪个 app 占 CPU 最高？哪个吃内存最多？活动监视器（Command+空格搜「活动监视器」）一目了然。比 Windows 任务管理器好看。',color:'#e8f0ff'},
+  {icon:'🔄',title:'时间机器 Time Machine',desc:'Mac 自带全自动备份。接上外置硬盘 → 系统提示是否用于备份 → 点「使用」→ 之后每小时自动增量备份。误删文件？时间机器里找回。',color:'#e8f2ff'},
+  {icon:'🎙️',title:'听写输入',desc:'在任何输入框按 fn 键两次（或 ⌘+Fn），Mac 开始语音识别你说的话并转成文字。中文英文都能识别，开会记录神器。',color:'#e8fce8'},
+  {icon:'🪟',title:'窗口分屏',desc:'长按最大化按钮（绿色圆点）2秒 → 左右半屏选项出现。或者用 Rectangle（免费 app）实现 Windows 那样的窗口快捷分屏。',color:'#fff8e8'},
+  {icon:'🌐',title:'Safari 翻译整页',desc:'Safari 打开外文网页 → 地址栏右侧出现翻译按钮 → 一键翻译整页。不需要插件。',color:'#f8e8fc'},
+];
+
+// ---- Ecosystem / High-Freq Data ----
+const ecoItems = [
+  {icon:'📚',iconBg:'#e8f2ff',title:'桌面叠放 Stacks',brief:'一键整理乱糟糟的桌面',
+    detail:`<strong>小红书几乎每篇「Mac 必设」都把这条放在第一位。</strong><br><br>
+    <strong>操作方法：</strong><br>
+    桌面空白处右键 → <strong>使用叠放</strong><br><br>
+    <strong>效果：</strong><br>
+    散落一桌面的文件会自动按类型/日期/标签整齐堆叠成小堆。<br>
+    点一下堆叠 = 展开；再点 = 收起。<br><br>
+    <strong>叠放选项：</strong><br>
+    • 按种类（文件类型分组）<br>
+    • 按日期（创建/修改时间）<br>
+    • 按标签（你标记的颜色标签）<br>
+    • 按名称（字母序）<br><br>
+    💡 <strong>场景：</strong>桌面堆满下载的文件、截图、文档？右键→使用叠放，一秒变干净。`,
+    color:'#e8f2ff',badge:'⭐ 新手必设'},
+  {icon:'📍',iconBg:'#fff8e5',title:'触发角 Hot Corners',brief:'屏幕四角 = 四个快捷键',
+    detail:`<strong>设置路径：</strong>系统设置 → 桌面与程序坞 → 触发角<br><br>
+    <strong>四个角落可以分别设置：</strong><br><br>
+    🟠 <strong>左上角</strong>推荐：桌面（鼠标移过去立刻显示桌面，移走恢复）<br>
+    🔵 <strong>右上角</strong>推荐：Mission Control（平铺所有窗口）<br>
+    🟢 <strong>左下角</strong>推荐：快速备忘录（随手记东西）<br>
+    🟣 <strong>右下角</strong>推荐：启动台（打开 app 网格）<br><br>
+    <strong>可选动作列表：</strong><br>
+    锁定屏幕 / 启动台 / Mission Control / 桌面 / 快速备忘录 / 画中画 / 显示窗口应用 / 将磁贴拖到左侧/右侧屏幕 / 旁白 / 禁用<br><br>
+    💡 <strong>场景：</strong>别人看你鼠标往屏幕角上一甩就切桌面，以为你会黑客操作。`,
+    color:'#fff8e5',badge:'⭐ 必设'},
+  {icon:'🎬',iconBg:'#ffe8f0',title:'画中画 PiP',brief:'视频悬浮在所有窗口之上',
+    detail:`<strong>怎么用：</strong><br>
+    Safari/Chrome 里播放视频 → 鼠标移到视频上 → 点击右上角出现的 <strong>画中画按钮 □</strong> → 视频变成小窗悬浮在桌面最上层。<br><br>
+    <strong>支持的场景：</strong><br>
+    • Safari / Chrome 的在线视频（YouTube/B站等）<br>
+    • FaceTime 通话<br>
+    • 部分原生 App 内的视频<br><br>
+    <strong>操作：</strong><br>
+    • 拖动小窗边缘 = 调整大小<br>
+    • 拖动小窗本身 = 移到任意位置<br>
+    • 关闭 = 回到原页面播放<br><br>
+    💡 <strong>场景：</strong>边看教程视频边跟着做；开会时一边看直播一边干活。也可以配合触发角——设一个角为「画中画」，一秒唤起。`,
+    color:'#ffe8f0',badge:''},
+  {icon:'⌚',iconBg:'#e8f0ff',title:'Apple Watch 解锁',brief:'靠近 Mac 自动解锁免输密码',
+    detail:`<strong>设置条件：</strong><br>
+    • Apple Watch 已配对并解锁（手腕上戴着）<br>
+    • Mac 和 Watch 登录同一个 Apple ID<br>
+    • 开启了双重认证<br><br>
+    <strong>开启方式：</strong><br>
+    系统设置 → 触控 ID 与密码 → 开启「允许 Apple Watch 解锁 Mac」<br><br>
+    <strong>使用体验：</strong><br>
+    坐下唤醒 Mac → 不用输密码 → 自动进入桌面。整个过程约 1-2 秒。<br><br>
+    ⚠️ <strong>注意：</strong>Watch 必须在手腕上且已解锁（通过密码或面容）。摘下来放在旁边不行。`,
+    color:'#e8f0ff',badge:''},
+  {icon:'📞',iconBg:'#e8fce8',title:'iPhone 通话 & 短信转发',brief:'Mac 上直接接电话发短信',
+    detail:`<strong>通话转发：</strong><br>
+    iPhone 来电 → Mac 上弹出通知 → 直接点接听/挂断。<br>
+    Mac 扬声器 + 麦克风就是免提。<br>
+    设置：iPhone 设置 → 电话 → 在其他设备上通话 → 开启<br><br>
+    <strong>短信转发（iMessage）：</strong><br>
+    Mac 信息 app 可以收发 iMessage。<br>
+    iPhone 来短信 → Mac 弹通知 → 直接回复。<br>
+    设置：Mac → 信息 app → 设置 → iMessage → 勾选启用 + 选择接收信息的 Apple ID<br><br>
+    <strong>要求：</strong><br>
+    同一 WiFi + 同一 Apple ID + 双重认证 + 两台设备互相开启对应开关`,
+    color:'#e8fce8',badge:''},
+  {icon:'📝',iconBg:'#fff8e8',title:'便签 Stickies',brief:'macOS 自带悬浮便签',
+    detail:`<strong>打开方式：</strong><br>
+    Spotlight 搜「Stickies」或「便笺」<br><br>
+    <strong>特点：</strong><br>
+    • 便签窗口默认<strong>浮在所有窗口之上</strong>（不会被其他窗口遮挡）<br>
+    • 支持多种颜色（黄/粉/蓝/绿/紫/灰）<br>
+    • 支持文字样式（字体/大小/粗体/颜色）<br>
+    • 可以半透明显示（窗口 → 半透明化）<br>
+    • 关闭后再次打开时便签还在（自动保存）<br><br>
+    <strong>快捷键：</strong><br>
+    • ⌘+N = 新建便签<br>
+    • ⌘+W = 关闭当前便签<br><br>
+    💡 <strong>场景：</strong>临时记录电话号码/待办事项/灵感片段，放在屏幕角落随时看。比打开笔记 app 快得多。`,
+    color:'#fff8e8',badge:''},
+  {icon:'🚀',iconBg:'#f0e8ff',title:'启动台 Launchpad',brief:'像 iPhone 一样管理所有 app',
+    detail:`<strong>打开方式：</strong><br>
+    • Dock 栏最左边火箭图标 🚀 点击<br>
+    • 触控板：四指捏合（或三指捏合，取决于设置）<br>
+    • 键盘：F4（如果没有触控条的话）<br><br>
+    <strong>功能：</strong><br>
+    • 以网格形式展示所有已安装的应用（类似 iPhone 主屏）<br>
+    • 左右滑动切换页面（多页 app）<br>
+    • 搜索框：输入名字秒找到 app<br>
+    • 长按图标 → 进入编辑模式（可删除/移动/建文件夹）<br>
+    • 拖拽图标到另一个上面 = 创建文件夹（像 iPhone 一样）<br><br>
+    💡 <strong>场景：</strong>装了一堆 app 但找不到？打开 Launchpad 一眼全看到。配合搜索更快。`,
+    color:'#f0e8ff',badge:''},
+  {icon:'📰',iconBg:'#e8f2f8',title:'Safari 阅读器模式',brief:'一键去除广告和杂乱内容',
+    detail:`<strong>使用方法：</strong><br>
+    Safari 打开文章页面 → 地址栏左侧出现 <strong>「AA」图标</strong> → 点它 → 选择<strong>「显示阅读器」</strong>（快捷键 ⇧+⌘+R）<br><br>
+    <strong>效果：</strong><br>
+    页面瞬间变成干净的文章排版：只有标题 + 正文 + 图片。没有广告、没有侧栏、没有弹窗、没有花里胡哨的 UI。<br><br>
+    <strong>额外功能：</strong><br>
+    • 字体大小调节（阅读器内点 AA）<br>
+    • 背景色切换（白/米色/深色/黑底）<br>
+    • 自动保存阅读进度<br>
+    • 可添加到阅读列表稍后看<br><br>
+    💡 <strong>场景：</strong>读长文/新闻/博客/论文时必开。体验接近电子书阅读器。`,
+    color:'#e8f2f8',badge:''},
+  {icon:'☝️',iconBg:'#fff0e8',title:'文本选择技巧',brief:'双击选词、三击选段落',
+    detail:`<strong>这些技巧在几乎所有地方都有效：</strong><br><br>
+    👆 <strong>双击</strong> = 选中一个词/单词<br>
+    👆👆 <strong>三击</strong> = 选中整个段落<br>
+    👆👆👆 <strong>四击</strong> = 选中整篇文档<br><br>
+    <strong>选中之后可以：</strong><br>
+    • 直接打字 = 替换选中的文字<br>
+    • 拖动选中文字 = 移到别的地方<br>
+    • ⌘+拖动 = 复制到目标位置（不删原文）<br><br>
+    <strong>进阶选择：</strong><br>
+    • <strong>Shift+点击</strong> = 从光标位置扩展选区到点击处<br>
+    • <strong>Shift+方向键</strong> = 精确逐字符/逐行扩展选区<br>
+    • <strong>⌥+双击</strong> = 选中左右括号/引号内的内容<br><br>
+    💡 <strong>场景：</strong>编辑长文档时效率翻倍。新手往往只会按住鼠标拖来拖去选文字。`,
+    color:'#fff0e8',badge:''},
+  {icon:'🖥️',iconBg:'#e8f5ff',title:'通用控制 Universal Control',brief:'一套键盘鼠标控制 Mac + iPad',
+    detail:`<strong>前提条件：</strong><br>
+    • 两台设备登录同一 Apple ID<br>
+    • 开启蓝牙和 WiFi<br>
+    • 设备彼此靠近（同一网络）<br><br>
+    <strong>开启方式：</strong><br>
+    系统设置 → 显示器 → 通用控制 → 开启「允许在 Mac 和 iPad 之间使用键盘和鼠标」<br><br>
+    <strong>能做什么：</strong><br>
+    • 鼠标从 Mac 屏幕边缘滑过去 → 直接出现在 iPad 屏幕上<br>
+    • 键盘在 iPad 上也能打字<br>
+    • 文件直接从 Mac 拖到 iPad（反之亦然）<br>
+    • 剪贴板互通（Mac 复制 → iPad 粘贴）<br><br>
+    <strong>支持最多 3 台设备</strong>同时联动。<br><br>
+    💡 <strong>场景：</strong>Mac 上写稿子、iPad 上查资料。鼠标无缝划过去复制链接回来粘贴。`,
+    color:'#e8f5ff',badge:''},
+];
+
+
+
+const softwareData = [
+  // ---- 浏览器 ----
+  {icon:'🌐',iconBg:'#e8f2ff',title:'Google Chrome',brief:'Mac 兼容最好的浏览器',
+    detail:`<strong>为什么装 Chrome？</strong><br>
+    Safari 省电但扩展生态不如 Chrome。Chrome 拥有最丰富的扩展库。<br><br>
+    <strong>安装方式：</strong><br>
+    • 官网：<code>https://www.google.com/chrome/</code><br>
+    • 或 Homebrew：<code>brew install --cask google-chrome</code><br><br>
+    <strong>必装扩展：</strong><br>
+    • uBlock Origin — 广告拦截<br>
+    • Go Full Page — 网页长截图<br>
+    • 1Password / Bitwarden — 密码填充`,
+    badge:'免费',color:'#e8f2ff'},
+  {icon:'🌀',iconBg:'#e8fce8',title:'Arc 浏览器',brief:'新一代浏览器，颜值天花板',
+    detail:`<strong>Arc 是什么？</strong><br>
+    基于 Chrome 内核的新一代浏览器。空间管理、分屏、侧边栏笔记、内嵌应用。<br><br>
+    <strong>核心功能：</strong><br>
+    • <strong>Space</strong>：工作/个人各自独立<br>
+    • <strong>分屏预览</strong>：Shift+点链接 = 小窗预览<br>
+    • <strong>Arc 笔记</strong>：侧边栏直接记笔记<br>
+    • <strong>内嵌应用</strong>：把网页变成「应用」<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://arc.net/</code>（免费，需注册）<br><br>
+    💡 <strong>适合：</strong>喜欢折腾、追求效率的用户。`,
+    badge:'免费',color:'#e8fce8'},
+
+  // ---- 视频播放 ----
+  {icon:'🎬',iconBg:'#ffe8f0',title:'IINA',brief:'强大到爆炸的万能视频播放器',
+    detail:`<strong>QuickTime 功能太弱，VLC 界面太丑。INA 专为 macOS 设计。</strong><br><br>
+    <strong>核心功能：</strong><br>
+    • 支持几乎所有格式（MP4/MKV/AVI/FLAC 等）<br>
+    • 在线字幕自动搜索下载<br>
+    • 画中画（PiP）一键开启<br>
+    • 完全适配 macOS 设计语言<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://iina.io/</code><br>
+    • Homebrew：<code>brew install --cask iina</code><br><br>
+    💡 <strong>平替：</strong>VLC（免费开源，界面丑但功能强）`,
+    badge:'免费',color:'#ffe8f0'},
+
+  // ---- 解压缩 ----
+  {icon:'📦',iconBg:'#fff8e8',title:'Keka',brief:'Mac 最好用的解压缩工具',
+    detail:`<strong>macOS 原生不支持 RAR/7Z 等格式。</strong><br><br>
+    <strong>Keka 能做什么：</strong><br>
+    • 解压：ZIP/RAR/7Z/TAR/GZ/BZ2 等<br>
+    • 压缩：ZIP/7Z/TAR/GZ，支持加密<br>
+    • 右键菜单直接压缩/解压<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://www.keka.io/</code>（免费下载，付费去水印）<br>
+    • App Store：搜索 Keka（付费版，支持开发）<br>
+    • Homebrew：<code>brew install --cask keka</code><br><br>
+    💡 <strong>平替：</strong>The Unarchiver（免费，App Store 下载）`,
+    badge:'免费/付费',color:'#fff8e8'},
+
+  // ---- 下载工具 ----
+  {icon:'⬇️',iconBg:'#e8f5ff',title:'Downie 4',brief:'复制链接下载上千个网站的视频',
+    detail:`<strong>支持网站：</strong>YouTube/B站/优酷/腾讯视频/Instagram/TikTok 等上千个。<br><br>
+    <strong>核心功能：</strong><br>
+    • 复制视频链接 → 自动弹出下载<br>
+    • 支持 4K/8K 下载<br>
+    • 自动转换格式（MP4/MP3）<br>
+    • 浏览器扩展支持<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://software.charliemonroe.net/downie/</code><br>
+    • 付费（约 $20，有试用版）<br><br>
+    💡 <strong>免费平替：</strong>yt-dlp（命令行，<code>brew install yt-dlp</code>）`,
+    badge:'付费',color:'#e8f5ff'},
+  {icon:'📥',iconBg:'#f0e8ff',title:'Folx / Motrix',brief:'Mac 专用下载管理器',
+    detail:`<strong>Folx</strong>：支持 HTTP/FTP/磁力链接/种子，多线程加速。<br>
+    官网下载，付费（有免费试用）<br><br>
+    <strong>Motrix</strong>（免费平替）：<br>
+    • 支持 HTTP/FTP/BT/磁力链接<br>
+    • 界面现代，完全免费开源<br>
+    • 安装：<code>brew install --cask motrix</code><br><br>
+    💡 <strong>不推荐：</strong>迅雷 Mac 版（广告多、体验差）。`,
+    badge:'付费/免费',color:'#f0e8ff'},
+
+  // ---- 截图/录屏 ----
+  {icon:'✂️',iconBg:'#e8fff0',title:'Xnip',brief:'免费好用的长截图+滚动截图',
+    detail:`<strong>macOS 自带截图不支持滚动截图。</strong><br><br>
+    <strong>Xnip 核心功能：</strong><br>
+    • <strong>滚动截图</strong>：截取整个网页/文档（自动滚动拼接）<br>
+    • <strong>窗口截图</strong>：带阴影或纯窗口<br>
+    • <strong>标注工具</strong>：箭头/文字/马赛克/方框<br>
+    • <strong>贴图功能</strong>：截图后贴在屏幕上<br><br>
+    <strong>安装：</strong><br>
+    • App Store 搜索「Xnip」（免费，高级功能需内购）<br>
+    • 官网：<code>https://zh.xnipapp.com/</code><br><br>
+    💡 <strong>进阶：</strong>CleanShot X（付费 $29，功能最强）`,
+    badge:'免费/内购',color:'#e8fff0'},
+
+  // ---- 窗口管理 ----
+  {icon:'▯',iconBg:'#fff0e8',title:'Rectangle',brief:'免费窗口分屏神器',
+    detail:`<strong>Windows 可以拖窗口到边缘自动分屏，Mac 原生不支持。</strong><br><br>
+    <strong>Rectangle 能做什么：</strong><br>
+    • 拖窗口到屏幕边缘 = 自动分屏<br>
+    • 快捷键：⌘+⌥+←/→（左/右半屏）<br>
+    • 支持多显示器，可自定义快捷键<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://rectangleapp.com/</code><br>
+    • Homebrew：<code>brew install --cask rectangle</code><br>
+    • 完全免费开源！<br><br>
+    💡 <strong>付费替代：</strong>Magnet（App Store，$4.99）`,
+    badge:'免费',color:'#fff0e8'},
+
+  // ---- 剪贴板管理 ----
+  {icon:'📋',iconBg:'#e8f2ff',title:'Paste / Maccy',brief:'剪贴板历史管理',
+    detail:`<strong>macOS 原生剪贴板只记住最后一次复制。</strong><br><br>
+    <strong>Paste</strong>（付费）：<br>
+    • 记住所有复制内容（文字/图片/文件）<br>
+    • ⌘+Shift+V 唤起历史<br>
+    • iCloud 同步<br>
+    • App Store 搜索「Paste - Clipboard History」<br><br>
+    <strong>Maccy</strong>（免费平替）：<br>
+    • 开源免费，功能类似<br>
+    • 不支持图片剪贴板<br>
+    • 安装：<code>brew install --cask maccy</code><br><br>
+    💡 <strong>必装指数：</strong>⭐⭐⭐⭐⭐`,
+    badge:'付费/免费',color:'#e8f2ff'},
+
+  // ---- 触控板增强 ----
+  {icon:'👆',iconBg:'#ffe8f0',title:'BetterTouchTool',brief:'触控板和 Touch Bar 终极自定义',
+    detail:`<strong>BTT 是 Mac 上最强大的自定义工具。</strong><br><br>
+    <strong>能做什么：</strong><br>
+    • <strong>自定义触控板手势</strong>：三指轻点 = 显示桌面<br>
+    • <strong>自定义 Touch Bar</strong>：添加任意按钮/widget<br>
+    • <strong>自定义鼠标按钮</strong><br>
+    • <strong>窗口管理</strong> + 快捷键触发<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://folivora.ai/</code><br>
+    • 付费（约 $20，45 天试用）<br><br>
+    ⚠️ <strong>注意：</strong>功能太强 = 学习曲线陡。新手先用 Rectangle。`,
+    badge:'付费',color:'#ffe8f0'},
+
+  // ---- 密码管理 ----
+  {icon:'🔐',iconBg:'#e8fce8',title:'1Password / Bitwarden',brief:'密码管理器',
+    detail:`<strong>为什么要用密码管理器？</strong><br>
+    人类不擅长记住 100+ 个复杂密码。<br><br>
+    <strong>1Password</strong>（付费）：<br>
+    • 最流行的商业密码管理器<br>
+    • 自动填充 + 生成强密码<br>
+    • 跨平台同步<br>
+    • 官网：<code>https://1password.com/</code><br><br>
+    <strong>Bitwarden</strong>（免费平替）：<br>
+    • 开源免费，功能类似 1Password<br>
+    • 支持自托管<br>
+    • 官网：<code>https://bitwarden.com/</code><br>
+    • 安装：<code>brew install --cask bitwarden</code>`,
+    badge:'付费/免费',color:'#e8fce8'},
+
+  // ---- 视频剪辑 ----
+  {icon:'✂️',iconBg:'#fff8e8',title:'DaVinci Resolve',brief:'好莱坞级免费专业剪辑软件',
+    detail:`<strong>DaVinci Resolve 是什么？</strong><br>
+    专业级剪辑/调色/特效/音频后期。最关键是——<strong>完全免费</strong>。<br><br>
+    <strong>免费版已经足够 99% 的用户使用。</strong><br><br>
+    <strong>核心功能：</strong><br>
+    • 剪辑/转场/字幕/特效<br>
+    • 专业级调色（DaVinci 的强项）<br>
+    • 导出 4K/8K 视频<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://www.blackmagicdesign.com/products/davinciresolve/</code><br>
+    • 文件约 3GB<br><br>
+    💡 <strong>更简单：</strong>CapCut 剪映（免费，AI 功能强，适合短视频）`,
+    badge:'免费',color:'#fff8e8'},
+  {icon:'🎬',iconBg:'#f8e8fc',title:'Final Cut Pro',brief:'Mac 独占专业剪辑',
+    detail:`<strong>FCP 是 Mac 独占的专业剪辑软件。</strong><br><br>
+    <strong>为什么选 FCP？</strong><br>
+    • Mac 独占 = 针对 macOS 优化，渲染更快<br>
+    • 一次性购买（¥1998），不用订阅<br>
+    • Magnetic Timeline = 剪辑效率更高<br><br>
+    <strong>安装：</strong><br>
+    • App Store 搜索「Final Cut Pro」<br>
+    • 有 90 天免费试用<br><br>
+    💡 <strong>免费替代：</strong>DaVinci Resolve、iMovie（免费，FCP 简化版）`,
+    badge:'付费',color:'#f8e8fc'},
+
+  // ---- 笔记 ----
+  {icon:'📝',iconBg:'#e8f5ff',title:'Notion / Obsidian',brief:'知识管理 & 笔记',
+    detail:`<strong>Notion</strong>（在线协作）：<br>
+    • 全能笔记/项目管理/数据库/看板<br>
+    • 实时协作（团队必备）<br>
+    • 免费版够个人使用<br>
+    • 官网：<code>https://www.notion.so/</code><br><br>
+    <strong>Obsidian</strong>（本地 Markdown）：<br>
+    • 本地存储，纯 Markdown 文件<br>
+    • 双链笔记（类似 Roam Research）<br>
+    • 完全免费（付费是同步和发布）<br>
+    • 安装：<code>brew install --cask obsidian</code>`,
+    badge:'免费/付费',color:'#e8f5ff'},
+
+  // ---- iPhone 管理 ----
+  {icon:'📲',iconBg:'#e8fce8',title:'iMazing',brief:'iPhone 本地管理神器',
+    detail:`<strong>iTunes 被放弃后，iPhone 本地管理成了难题。</strong><br><br>
+    <strong>iMazing 能做什么：</strong><br>
+    • 备份 iPhone（比 iCloud 更灵活）<br>
+    • 导出照片/视频/消息/通话记录<br>
+    • 安装 IPA 文件（侧载 app）<br>
+    • 管理音乐（不通过 Apple Music）<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://imazing.com/</code><br>
+    • 付费（约 $30，有免费试用版）<br><br>
+    💡 <strong>必装场景：</strong>换手机迁移数据、备份微信聊天记录。`,
+    badge:'付费',color:'#e8fce8'},
+
+  // ---- 壁纸 ----
+  {icon:'🖼️',iconBg:'#f8e8fc',title:'Pap.er / Wallpaper Wizard',brief:'高质量壁纸应用',
+    detail:`<strong>Pap.er</strong>：<br>
+    • macOS 壁纸应用，每天更新高质量壁纸<br>
+    • 自动更换壁纸，分类浏览<br>
+    • App Store 搜索「Pap.er - Wallpaper」（免费，高级包内购）<br><br>
+    <strong>Wallpaper Wizard 2</strong>（付费）：<br>
+    • 3万+ 壁纸库<br>
+    • 自动适配屏幕分辨率<br>
+    • 官网下载（约 $10）<br><br>
+    💡 <strong>免费来源：</strong>Unsplash.com（高清免费壁纸网站）`,
+    badge:'免费/付费',color:'#f8e8fc'},
+
+  // ---- 屏保 ----
+  {icon:'🕐',iconBg:'#ffe8e8',title:'Fliqlo / Aerial',brief:'网红屏保',
+    detail:`<strong>Fliqlo</strong>（翻页时钟屏保）：<br>
+    • 极简风格翻页时钟，Ins 超多人晒<br>
+    • 下载 .saver 文件 → 双击安装<br>
+    • 官网：<code>https://fliqlo.com/</code>（免费）<br><br>
+    <strong>Aerial</strong>（苹果 TV 屏保）：<br>
+    • 苹果 TV 的那些绝美航拍屏保<br>
+    • 开源免费<br>
+    • 安装：<code>brew install --cask aerial</code>`,
+    badge:'免费',color:'#ffe8e8'},
+
+  // ---- 快捷键查看 ----
+  {icon:'⌨️',iconBg:'#e8f2ff',title:'CheatSheet',brief:'长按 ⌘ 查看当前 app 所有快捷键',
+    detail:`<strong>使用方法：</strong><br>
+    在任何 app 里长按 ⌘（Command）键约 2 秒 → 弹出快捷键列表。<br><br>
+    <strong>特点：</strong><br>
+    • 按菜单分类，一目了然<br>
+    • 点击某条快捷键 → 直接执行该操作<br>
+    • 不用记忆，随时查看<br><br>
+    <strong>安装：</strong><br>
+    • 官网：<code>https://www.mediaatelier.com/CheatSheet/</code><br>
+    • 免费（可选捐款）<br><br>
+    💡 <strong>必装指数：</strong>⭐⭐⭐⭐⭐（新手神器）`,
+    badge:'免费',color:'#e8f2ff'},
+
+  // ---- GIF 制作 ----
+  {icon:'🎞️',iconBg:'#e8fce8',title:'Kap / GIPHY Capture',brief:'录屏 + GIF 制作',
+    detail:`<strong>Kap</strong>（推荐）：<br>
+    • 开源免费录屏工具<br>
+    • 支持导出 GIF/MP4/WebM<br>
+    • 可选区录制（只录某个窗口/区域）<br>
+    • 安装：<code>brew install --cask kap</code><br>
+    • 官网：<code>https://getkap.co/</code><br><br>
+    <strong>GIPHY Capture</strong>：<br>
+    • 更简单，适合快速制作 GIF<br>
+    • 官网：<code>https://giphy.com/apps/giphycapture</code>（免费）<br><br>
+    💡 <strong>进阶：</strong>GIF Brewery（App Store，可编辑 GIF）`,
+    badge:'免费',color:'#e8fce8'},
+];
+
+
+// ============================================================
+// RENDER HELPERS
+// ============================================================
+function renderKeys(keys){
+  return keys.map(k=>`<span class="key-cap">${k}</span>`).join('');
+}
+function renderTrackpad(animType){
+  return `<div class="trackpad-area" data-anim="${animType}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center" id="tp-${animType}"></div></div>`;
+}
+
+
+// ============================================================
+// RENDER GESTURES (by category)
+// ============================================================
+let expandedCard=null;
+function makeGestureCard(g,i){
+  const card=document.createElement('div');
+  card.className='gesture-card card-animate';
+  card.style.animationDelay=`${(i%4)*.05}s`;
+  card.innerHTML=`
+    <div class="gesture-preview">${renderTrackpad(g.anim)}</div>
+    <div class="gesture-info">
+      <div class="gesture-name">${g.name} ${g.badge?`<span class="gesture-badge">${g.badge}</span>`:''}</div>
+      <div class="gesture-desc">${g.desc}</div>
+      <div class="gesture-tags">${g.keys.map(k=>`<span>${k}</span>`).join('')}</div>
+    </div>
+    ${g.detail?`<div class="gesture-detail">${g.detail}</div>${g.usecase?`<div class="gesture-usecase"><strong>💡 ${g.usecase}</strong></div>`:''}`:''}
+  `;
+  card.addEventListener('click',()=>toggleGesture(card,g.anim));
+  return card;
+}
+function toggleGesture(card,anim){
+  if(expandedCard&&expandedCard!==card) expandedCard.classList.remove('expanded');
+  card.classList.toggle('expanded');
+  if(card.classList.contains('expanded')){expandedCard=card;playAnim(anim)}
+  else expandedCard=null;
+}
+
+// Render each category
+Object.entries(gestureData).forEach(([cat,items])=>{
+  const grid=document.getElementById(cat==='basic'?'gestureGridBasic':cat==='two'?'gestureGridTwo':cat==='threefour'?'gestureGridThreeFour':'gestureGridForce');
+  items.forEach((g,i)=>grid.appendChild(makeGestureCard(g,i)));
+});
+
+// Animation engine
+function playAnim(type){
+  const container=document.getElementById(`tp-${type}`);
+  if(!container)return;
+  container.innerHTML='';
+  const fStyle='width:20px;height:20px;border-radius:50%;position:absolute';
+  
+  function finger(l,t,a,delay){
+    const el=document.createElement('div');
+    el.style.cssText=fStyle+`;left:${l};top:${t};transform:translate(-50%,-50%);${a}`;
+    el.style.background='linear-gradient(135deg,#777,#aaa)';el.style.boxShadow='0 2px 5px rgba(0,0,0,.15)';
+    if(delay)el.style.animationDelay=delay;
+    container.appendChild(el);
+    return el;
+  }
+
+  switch(type){
+    case'tap':{
+      const f=finger('50%','50%','animation:fingerTap .6s ease-in-out infinite');
+      f.style.cssText+=';background:linear-gradient(135deg,#888,#bbb);box-shadow:0 2px 8px rgba(0,0,0,.2);width:22px;height:22px';
+      setTimeout(()=>{
+        const r=document.createElement('div');
+        r.style.cssText='position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);transform:translate(-50%,-50%);animation:ripple .6s ease-out forwards';container.appendChild(r);
+        if(!document.querySelector('#kf-ripple')){
+          const s=document.createElement('style');s.id='kf-ripple';s.textContent='@keyframes ripple{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}';document.head.appendChild(s)
+        }
+      },300);break;
+    }
+    case'rightClick':finger('43%','50%','animation:fingerTap .7s ease-in-out infinite','0s'),finger('57%','50%','animation:fingerTap .7s ease-in-out infinite','.08s');break;
+    case'scroll':finger('42%','50%','animation:swipeUp 1.2s ease-in-out infinite'),finger('58%','50%','animation:swipeUp 1.2s ease-in-out infinite');break;
+    case'pinch':{
+      finger('38%','50%','animation:fingerPinch 1.2s ease-in-out infinite'),finger('62%','50%','animation:fingerPinch2 1.2s ease-in-out infinite');
+      ['←','→'].forEach((t,si)=>{const e=document.createElement('div');e.textContent=t;e.style.cssText=`position:absolute;${si?'right':'left'}:12%;top:50%;transform:translateY(-50%);font-size:15px;color:var(--accent);font-weight:700`;container.appendChild(e)});
+      break;
+    }
+    case'threeDrag':[33,50,67].forEach((x,i)=>finger(x+'%','55%',''));const da=document.createElement('div');da.textContent='↔';da.style.cssText='position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:16px;color:var(--accent);font-weight:700';container.appendChild(da);break;
+    case'fullscreen':[[35,48],[50,48],[65,48],[50,58]].forEach(([x,y],i)=>finger(x+'%',y+'%',`animation:${i<2?'fingerPinch':'fingerPinch2'} 1s ease-in-out infinite`));break;
+    case'mission':[33,50,67].forEach((x,i)=>finger(x+'%','60%','animation:threeFingerUp 1s ease-in-out infinite'));const ua=document.createElement('div');ua.textContent='↑';ua.style.cssText='position:absolute;top:10%;left:50%;transform:translateX(-50%);font-size:18px;color:var(--accent);font-weight:700';container.appendChild(ua);break;
+    case'switchDesk':finger('25%','50%','animation:swipeLeft 1.2s ease-in-out infinite'),finger('50%','50%',''),finger('75%','50%','animation:swipeRight 1.2s ease-in-out infinite');['◀','▶'].forEach((t,si)=>{const e=document.createElement('div');e.textContent=t;e.style.cssText=`position:absolute;${si?'right':'left'}:6%;top:50%;transform:translateY(-50%);font-size:13px;color:var(--accent)`;container.appendChild(e)});break;
+    case'launchpad':[[35,50],[50,35],[65,50],[50,65]].forEach(([x,y],i)=>{const f=finger(x+'%',y+'%',`animation:fingerTap .5s ease-in-out infinite ${i*.07}s`);f.style.transform='translate(-50%,-50%) scale(.8)'});break;
+    case'forcePress':{const fp=finger('50%','50%','animation:pressDown 1.5s ease-in-out infinite');fp.style.cssText+=';width:28px;height:28px;background:linear-gradient(135deg,#666,#999);z-index:2';setTimeout(()=>{const pr=document.createElement('div');pr.style.cssText='position:absolute;left:50%;top:50%;width:80px;height:80px;border-radius:50%;border:2px solid var(--accent);transform:translate(-50%,-50%);opacity:0;animation:ripple 1.5s ease-out forwards';container.appendChild(pr)},300);break;}
+    case'quicklook':{
+      const ql=document.createElement('div');ql.innerHTML='<svg width="48"height="48"viewBox="0 0 24 24"fill="none"stroke="#0071e3"stroke-width="1.5"><rect x="3"y="3"width="18"height="18"rx="2"ry="2"/><circle cx="8.5"cy="8.5"r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+      ql.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:slideUp .4s ease-out both';container.appendChild(ql);
+      const lbl=document.createElement('div');lbl.textContent='SPACE';lbl.style.cssText='position:absolute;bottom:18%;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:4px 14px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1px';container.appendChild(lbl);break;
+    }
+  }
+}
+
+
+// ============================================================
+// RENDER SHORTCUTS
+// ============================================================
+Object.entries(shortcutData).forEach(([cat,items])=>{
+  const grid=document.getElementById('sc-'+cat);
+  if(!grid)return;
+  items.forEach((s,i)=>{
+    const card=document.createElement('div');
+    card.className='key-card card-animate';
+    card.style.animationDelay=`${(i%6)*.03}s`;
+    let html=`<div class="keys-row">${renderKeys(s.keys)}</div><div class="key-caption">${s.caption}</div>`;
+    if(s.desc)html+=`<div class="key-desc">${s.desc}</div>`;
+    if(s.extra)html+=`<div class="key-extra">${s.extra}</div>`;
+    card.innerHTML=html;
+    grid.appendChild(card);
+  });
+});
+
+
+// ============================================================
+// RENDER CONCEPTS
+// ============================================================
+const conceptGrid=document.getElementById('conceptGrid');
+concepts.forEach((c,i)=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.style.animationDelay=`${i*.05}s`;
+  card.innerHTML=`<div class="concept-icon" style="background:${c.iconBg}">${c.icon}</div><div class="concept-title">${c.title}</div><div class="concept-brief">${c.brief}</div><div class="concept-detail">${c.detail}</div>`;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  conceptGrid.appendChild(card);
+});
+
+
+// ============================================================
+// RENDER FINDER DEEP DIVE
+// ============================================================
+const finderGrid=document.getElementById('finderGrid');
+finderItems.forEach((item,i)=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.style.animationDelay=`${i*.05}s`;
+  card.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:24px">${item.icon}</span><h4 style="font-size:14px;font-weight:600">${item.title}</h4></div><p style="font-size:12px;color:var(--sub);text-align:left">${item.desc}</p>${item.detail?`<div class="concept-detail" style="font-size:12.5px">${item.detail}</div>`:''}`;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  finderGrid.appendChild(card);
+});
+
+
+// ============================================================
+// RENDER WORKFLOWS
+// ============================================================
+const workflowGrid=document.getElementById('workflowGrid');
+workflows.forEach((wf,i)=>{
+  const wrap=document.createElement('div');
+  wrap.className='workflow-card card-animate';
+  wrap.style.marginBottom='14px';
+  wrap.style.animationDelay=`${i*.06}s`;
+  wrap.innerHTML=`<h4 style="font-size:14.5px;font-weight:700;margin-bottom:14px">${wf.title}</h4>${wf.steps.map(s=>`
+    <div class="wf-step">
+      <div class="wf-num">${s.num}</div>
+      <div class="wf-content">
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+        ${s.keys?`<div class="wf-keys">${Array.isArray(s.keys)?s.keys.map(k=>`<kbd>${k}</kbd>`).join(' '):`<kbd>${s.keys}</kbd>`}</div>`:''}
+      </div>
+    </div>`).join('')}`;
+  workflowGrid.appendChild(wrap);
+});
+
+
+// ============================================================
+// RENDER TERMINAL TIPS
+// ============================================================
+const termGrid=document.getElementById('termGrid');
+termTips.forEach((t,i)=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.style.animationDelay=`${i*.05}s`;
+  card.innerHTML=`<div class="concept-icon" style="background:${t.color}">${t.icon}</div><div class="concept-title">${t.title}</div><div class="concept-brief" style="text-align:left">${t.desc}</div><div class="concept-detail" style="text-align:left">${t.detail.replace(/`([^`]+)`/g,'<code>$1</code>')}</div>`;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  termGrid.appendChild(card);
+});
+
+
+// ============================================================
+// RENDER ECOSYSTEM HIGH-FREQ ITEMS
+// ============================================================
+const ecoGrid=document.getElementById('ecoGrid');
+ecoItems.forEach((e,i)=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.style.animationDelay=`${i*.05}s`;
+  const badgeHtml = e.badge ? `<span style="display:inline-block;background:linear-gradient(135deg,#ff6b35,#f7931e);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:6px;vertical-align:middle">${e.badge}</span>` : '';
+  card.innerHTML=`<div class="concept-icon" style="background:${e.iconBg||e.color}">${e.icon}</div><div class="concept-title">${e.title}${badgeHtml}</div><div class="concept-brief" style="text-align:left">${e.brief}</div>${e.detail?`<div class="concept-detail" style="text-align:left">${e.detail}</div>`:''}`;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  ecoGrid.appendChild(card);
+});
+
+
+
+// ============================================================
+// RENDER SOFTWARE
+// ============================================================
+const softGrid=document.getElementById('softGrid');
+softwareData.forEach((s,i)=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.style.animationDelay=`${i*0.04}s`;
+  const badgeHtml = s.badge ? `<span style="display:inline-block;background:linear-gradient(135deg,#ff6b35,#f7931e);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:6px;vertical-align:middle">${s.badge}</span>` : '';
+  card.innerHTML=`<div class="concept-icon" style="background:${s.iconBg||s.color}">${s.icon}</div><div class="concept-title">${s.title}${badgeHtml}</div><div class="concept-brief" style="text-align:left">${s.brief}</div>${s.detail?`<div class="concept-detail" style="text-align:left">${s.detail}</div>`:''}`;
+  if(s.detail) card.addEventListener('click',()=>card.classList.toggle('open'));
+  softGrid.appendChild(card);
+});
+
+// ============================================================
+// RENDER TIPS
+// ============================================================
+const tipsGrid=document.getElementById('tipsGrid');
+tips.forEach(t=>{
+  const card=document.createElement('div');
+  card.className='concept-card card-animate';
+  card.innerHTML=`<div class="concept-icon" style="background:${t.color}">${t.icon}</div><div class="concept-title">${t.title}</div><div class="concept-brief" style="text-align:left">${t.desc}</div>${t.detail?`<div class="concept-detail" style="text-align:left">${t.detail.replace(/`([^`]+)`/g,'<code>$1</code>')}</div>`:''}`;
+  card.addEventListener('click',()=>card.classList.toggle('open'));
+  tipsGrid.appendChild(card);
+});
+
+
+// ============================================================
+// COPY & LINK ENHANCEMENTS
+// ============================================================
+setTimeout(()=>{
+  // ---- Click-to-copy on all <code> elements inside concept-detail ----
+  document.querySelectorAll('.concept-detail code, .gesture-detail code').forEach(el=>{
+    el.title='点击复制';
+    el.style.cursor='pointer';
+    el.addEventListener('click',(ev)=>{
+      ev.stopPropagation();
+      const text=el.textContent.trim();
+      navigator.clipboard.writeText(text).then(()=>{
+        const orig=el.textContent;
+        el.textContent='已复制 ✓';
+        el.style.background='#30d158';el.style.color='#fff';el.style.borderColor='#30d158';
+        setTimeout(()=>{el.textContent=orig;el.style.background='';el.style.color='';el.style.borderColor=''},1200);
+      }).catch(()=>{})
+    })
+  });
+
+  // ---- Click-to-copy on terminal .cmd commands ----
+  document.querySelectorAll('.term-block .cmd').forEach(el=>{
+    el.title='点击复制命令';
+    el.addEventListener('click',(ev)=>{
+      ev.stopPropagation();
+      const text=el.textContent.trim().replace(/\s+$/,'');
+      navigator.clipboard.writeText(text).then(()=>{
+        const orig=el.textContent;
+        const origBg=el.style.background;
+        el.textContent='✓ 已复制';
+        el.style.background='#30d158';el.style.color='#1a1a1a';
+        setTimeout(()=>{el.textContent=orig;el.style.background=origBg;el.style.color='';},1500);
+      }).catch(()=>{})
+    })
+  });
+
+  // ---- Make URLs in detail text clickable ----
+  document.querySelectorAll('.concept-detail, .gesture-detail, .tip-box').forEach(container=>{
+    container.innerHTML=container.innerHTML.replace(
+      /(?<!["'=])((?:https?:\/\/|brew\.sh)[^\s<>"]+)/gi,
+      '<a href="$1" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">$1</a>'
+    )
+  });
+
+},300)
+
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+const buttons=document.querySelectorAll('#navTabs button');
+const sections=document.querySelectorAll('.section');
+const dotsContainer=document.getElementById('progressBar');
+
+buttons.forEach((_,i)=>{
+  const dot=document.createElement('div');
+  dot.className='dot'+(i===0?' active':'');dot.style.cursor='pointer';
+  dot.addEventListener('click',()=>{if(buttons[i])buttons[i].click()});
+  dotsContainer.appendChild(dot);
+});
+const dots=dotsContainer.querySelectorAll('.dot');
+
+buttons.forEach((btn,i)=>{
+  btn.addEventListener('click',()=>{
+    buttons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    sections.forEach(s=>s.classList.remove('active'));
+    document.getElementById('section-'+btn.dataset.tab).classList.add('active');
+    dots.forEach((d,j)=>d.classList.toggle('active',j===i));
+    window.scrollTo({top:0,behavior:'smooth'})
+  })
+})
+
+
+
+
+</script>
+</body>
+</html>
